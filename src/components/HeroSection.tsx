@@ -123,10 +123,6 @@ export function HeroSection() {
           scrub: 0.9,
           anticipatePin: 1,
         },
-        onUpdate: () => {
-          heroSignals.progress = master.progress();
-          setHeroReveal(master.progress());
-        },
       });
 
       master
@@ -143,6 +139,14 @@ export function HeroSection() {
         .to([".zh-shade", ".zh-fade"], { autoAlpha: 1, duration: 0.08, ease: "sine.inOut" }, "reveal+=0.03")
         .to("[data-copy]", { autoAlpha: 1, y: 0, duration: 0.06, stagger: 0.012, ease: "power2.out" }, "reveal+=0.06")
         .to({}, { duration: 0.01 }, 0.99);
+
+      // Read every frame: a sudden jump past the intro finishes the timeline without calling its onUpdate.
+      const syncProgress = () => {
+        heroSignals.progress = master.progress();
+        setHeroReveal(master.progress());
+      };
+      gsap.ticker.add(syncProgress);
+      return () => gsap.ticker.remove(syncProgress);
     }, hero);
 
     return () => {

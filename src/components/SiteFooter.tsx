@@ -27,7 +27,7 @@ const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
 };
 
 const columnTitle = "mb-6 flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[.24em] text-white/55";
-const linkClass = "group inline-flex items-center text-[15px] text-white/70 transition-colors duration-300 hover:text-primary";
+const linkClass = "group -my-1 inline-flex items-center py-1 text-[15px] text-white/70 transition-colors duration-300 hover:text-primary";
 
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -106,7 +106,7 @@ export function SiteFooter() {
         </div>
 
         <span data-footer-line className="block h-px origin-left bg-white/10" aria-hidden="true" />
-        <div className="flex flex-col gap-5 py-7 text-[11px] font-medium uppercase tracking-[.14em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-5 pb-24 pt-7 text-[11px] font-medium uppercase tracking-[.14em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <span className="flex items-center gap-2.5">© {new Date().getFullYear()} <BrandLogo className="h-4 opacity-70" loading="lazy" /> · Arequipa, Perú</span>
           <span className="hidden md:block">Ingenio humano <span className="text-primary">+</span> inteligencia artificial</span>
           <a href="#inicio" onClick={(event) => goTo(event, "#inicio")} className="group inline-flex items-center gap-3 self-start text-white/55 transition-colors hover:text-primary sm:self-auto">

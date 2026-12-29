@@ -58,7 +58,7 @@ export function ProfileZebware() {
             <a href={HOME_PATH} onClick={goHome} className="group inline-flex h-12 items-center gap-2 border border-white/15 px-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:border-[#03ea00] hover:bg-[#03ea00]/10">
               Conocer Zebware <ArrowUpRight className="h-3.5 w-3.5 text-[#03ea00] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} aria-hidden="true" />
             </a>
-            <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 transition-colors hover:text-white">
+            <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="group -my-3 inline-flex items-center gap-2 py-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75 transition-colors hover:text-white">
               <WhatsAppIcon className="h-4 w-4 text-[#03ea00]" aria-hidden="true" />
               Escríbeme <ArrowUpRight className="h-3.5 w-3.5 text-[#03ea00] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} aria-hidden="true" />
             </a>
