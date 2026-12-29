@@ -1,0 +1,33 @@
+/** Google Analytics 4 ID ("G-…"). Set VITE_GA_ID in `.env`; while empty nothing is loaded or sent. */
+const GA_ID: string = import.meta.env.VITE_GA_ID ?? "";
+
+type Gtag = (...args: unknown[]) => void;
+let gtag: Gtag | null = null;
+
+export function trackEvent(name: string, params: Record<string, string> = {}) {
+  gtag?.("event", name, { page_path: window.location.pathname, ...params });
+}
+
+export function initAnalytics() {
+  if (!GA_ID || gtag) return;
+  const scope = window as unknown as { dataLayer?: unknown[] };
+  const dataLayer = (scope.dataLayer ??= []);
+  // gtag.js only understands the raw `arguments` object, not an array.
+  gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  };
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+  document.head.append(script);
+
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!link) return;
+    if (link.href.startsWith("https://wa.me/")) trackEvent("whatsapp_click");
+    else if (link.href.startsWith("mailto:")) trackEvent("email_click");
+  }, { capture: true });
+}

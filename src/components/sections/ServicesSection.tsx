@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Word, revealWords, scrambleText, wordsHidden } from "../motion/title-motion";
 import { ServiceRow } from "../ui/service-row";
-import { services } from "../../content/services";
+import { formatPrice, services } from "../../content/services";
 import { servicePath } from "../../lib/router";
 import { usePageTransition } from "../../hooks/usePageTransition";
 import { catalogSchema, jsonLd } from "../../lib/seo";
@@ -88,6 +88,7 @@ export function ServicesSection() {
               number={String(index + 1).padStart(2, "0")}
               title={service.title}
               description={service.summary}
+              price={formatPrice(service.priceFrom)}
               image={service.cover}
               variant={index + 1}
               href={servicePath(service.slug)}

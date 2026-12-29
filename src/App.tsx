@@ -4,6 +4,7 @@ import { LayeredTextSection } from "./components/sections/LayeredTextSection";
 import { PageTransitionProvider } from "./components/transitions/PageTransitionProvider";
 import { SmoothScroll } from "./components/scroll/SmoothScroll";
 import { ServicesSection } from "./components/sections/ServicesSection";
+import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
 import { ClosingSection } from "./components/sections/ClosingSection";
 import { FaqSection } from "./components/sections/FaqSection";
 import { ContactSection } from "./components/sections/ContactSection";
@@ -43,6 +44,7 @@ function Landing({ unknown = false }: { unknown?: boolean }) {
         <FaqSection />
       </main>
       <SiteFooter />
+      <FloatingWhatsApp showAfter={2} />
     </div>
   );
 }
@@ -51,7 +53,7 @@ function Page({ path }: { path: string }) {
   if (path === PROFILE_PATH) return <ProfilePage />;
   const slug = serviceSlugOf(path);
   const service = slug ? findService(slug) : undefined;
-  if (service) return <ServicePage key={service.slug} service={service} />;
+  if (service) return <><ServicePage key={service.slug} service={service} /><FloatingWhatsApp topic={service.title} showAfter={0.6} /></>;
   return <Landing unknown={path !== HOME_PATH} />;
 }
 

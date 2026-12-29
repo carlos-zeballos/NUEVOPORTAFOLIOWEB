@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./fonts.css";
 import "./index.css";
+import { initAnalytics } from "./lib/analytics";
+
+initAnalytics();
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (window.location.hash) history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);

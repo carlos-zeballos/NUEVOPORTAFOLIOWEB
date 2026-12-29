@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "../ui/whatsapp-icon";
 import { contact } from "../../content/site";
 import { formatPrice, services } from "../../content/services";
 import { HONEYPOT_FIELD, sendLead } from "../../lib/lead";
+import { trackEvent } from "../../lib/analytics";
 import { HoneypotField } from "../HoneypotField";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -33,6 +34,7 @@ function ContactForm() {
     ].join("\n");
     window.open(`https://wa.me/51946691999?text=${encodeURIComponent(message)}`, "_blank", "noopener");
     void sendLead(fields, startedAt.current, value(HONEYPOT_FIELD));
+    trackEvent("generate_lead", { service: fields.service });
     setSent(true);
   };
 

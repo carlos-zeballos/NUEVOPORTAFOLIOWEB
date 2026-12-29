@@ -65,7 +65,6 @@ const priceSpecification = (min: number, max?: number) => ({
   priceCurrency: "PEN",
   minPrice: min,
   ...(max ? { maxPrice: max } : {}),
-  valueAddedTaxIncluded: false,
 });
 
 /** The home page node; the business and website nodes live in index.html for every route. */
@@ -108,13 +107,11 @@ export function serviceSchema(service: Service, meta: PageMeta, image?: string) 
           offers: service.plans.map((plan) => ({
             "@type": "Offer",
             name: plan.name,
-            description: `${plan.summary} ${plan.features.join(". ")}.`,
+            description: `${plan.summary.replace(/\.$/, "")}. ${plan.features.join(". ")}.`,
             url: `${url}#cotizar`,
             priceCurrency: "PEN",
             price: plan.min,
-            priceSpecification: plan.monthly
-              ? [priceSpecification(plan.min, plan.max), { "@type": "UnitPriceSpecification", priceCurrency: "PEN", price: plan.monthly, unitCode: "MON", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" }, valueAddedTaxIncluded: false }]
-              : priceSpecification(plan.min, plan.max),
+            priceSpecification: priceSpecification(plan.min, plan.max),
             seller: { "@id": BUSINESS_ID },
           })),
         },

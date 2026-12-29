@@ -15,11 +15,9 @@ export type ServiceExample = {
 
 export type ServicePlan = {
   name: string;
-  /** Price range in soles (S/), before IGV. Without `max` it reads "Desde". */
+  /** Price range in soles (S/). Without `max` it reads "Desde". */
   min: number;
   max?: number;
-  /** Recurring monthly fee, when the plan has one. */
-  monthly?: number;
   summary: string;
   features: string[];
   featured?: boolean;
@@ -37,7 +35,13 @@ export type Service = {
   /** Lowest plan price; derived from `plans`. */
   priceFrom: number;
   delivery: string;
+  /** Replaces the description built from the plan names. */
+  metaDescription?: string;
+  /** Replaces "Cotizar este plan" on the plan cards. */
+  ctaLabel?: string;
   about: string;
+  /** Example shown in the "Cuéntanos qué necesitas" field. */
+  hint: string;
   /** What every plan includes. */
   includes: string[];
   plans: ServicePlan[];
@@ -69,19 +73,20 @@ const withPrice = (service: Omit<Service, "priceFrom">): Service => ({
 export const services: Service[] = [
   {
     slug: "paginas-web",
+    hint: "Ej.: una web para mi clínica con reservas en línea",
     title: "Páginas web",
     accent: "a medida",
     summary: "Sitios rápidos y memorables que convierten visitas en clientes.",
     cover: cover("navegador-vidrio"),
-    delivery: "Desde 7 días hábiles",
-    about: "Diseñamos y desarrollamos tu página web desde cero, con identidad propia, optimizada para Google y lista para recibir clientes por WhatsApp o formulario. Puede ser una web informativa o un sitio con panel administrativo para que actualices tú mismo el contenido.",
-    includes: ["Diseño a medida, sin plantillas", "Adaptada a celular, tablet y escritorio", "Botón de WhatsApp y formulario de contacto", "SEO básico y carga rápida", "Certificado SSL", "Capacitación al entregar"],
+    delivery: "Desde 3 días hábiles",
+    about: "Diseñamos y desarrollamos tu página web desde cero, optimizada para Google y lista para recibir clientes por WhatsApp o formulario. ¿Necesitas un diseño único, reservas o un sistema? Lo cotizamos a medida.",
+    includes: ["Inicio, Nosotros, Servicios y Contacto", "Adaptada a celular", "Tu logo y colores", "WhatsApp con mensaje listo", "Mapa y “Cómo llegar”", "Llamadas", "Redes sociales", "Formulario"],
     plans: [
-      { name: "Web informativa", min: 1200, max: 1800, summary: "Para presentar tu negocio y recibir contactos.", features: ["Hasta 6 secciones o páginas", "Landing page o sitio corporativo", "Mapa, redes sociales y WhatsApp", "Textos e imágenes que nos entregas"] },
-      { name: "Web administrable", min: 2500, max: 3800, featured: true, summary: "Con panel administrativo para editar tu contenido.", features: ["Hasta 12 páginas", "Panel para cambiar textos, fotos y precios", "Blog, noticias o portafolio de proyectos", "Animaciones a medida"] },
-      { name: "Web a medida con sistema", min: 4000, max: 6000, summary: "Con funciones propias programadas desde cero.", features: ["Reservas, área de clientes o usuarios", "Panel administrativo con roles", "Integración con CRM, pagos u otros sistemas", "Escenas 3D y animaciones avanzadas"] },
+      { name: "Express", min: 390, max: 390, summary: "3 días hábiles", features: ["1 sección de productos o servicios", "Hasta 6 productos o servicios con foto", "WhatsApp en cada uno", "1 ronda de cambios"] },
+      { name: "Negocio", min: 690, max: 690, featured: true, summary: "5 a 7 días hábiles", features: ["Hasta 4 secciones", "Hasta 20 productos o servicios con foto", "Textos ordenados por nosotros", "Perfil de Google y reseñas en tu web", "Velocidad medida y reporte de clics a los 30 días", "1 ronda de cambios"] },
+      { name: "Catálogo", min: 1390, max: 1390, summary: "10 días hábiles", features: ["Todo lo de Negocio", "Hasta 5 secciones + catálogo", "Hasta 40 productos o servicios con foto", "Buscador y opciones: tamaño, talla, sabor", "Pedido completo por WhatsApp", "Editas precios y agotados", "2 rondas de cambios"] },
     ],
-    extras: ["Idioma adicional: desde S/ 400", "Dominio .com y hosting: desde S/ 300 al año", "Mantenimiento y cambios: desde S/ 80 al mes"],
+    extras: ["Producto o servicio adicional: S/10 por ítem en Express y Negocio, S/20 en Catálogo y Tienda", "Actualización después de publicar: S/15 por ítem", "Idioma adicional: desde S/ 400", "Dominio y hosting: aparte y a tu nombre, por tu seguridad. Te asesoramos para contratarlos al mejor precio.", "Mantenimiento: S/80 al mes, hasta 5 actualizaciones"],
     factors: [
       { title: "Páginas y secciones", detail: "Una web de una sola página no cuesta lo mismo que un sitio con varias páginas internas." },
       { title: "Panel administrativo", detail: "Si necesitas editar tú mismo textos, fotos, productos o publicaciones." },
@@ -94,19 +99,20 @@ export const services: Service[] = [
   },
   {
     slug: "e-commerce",
+    hint: "Ej.: una tienda de ropa con 40 productos y pago con Yape",
     title: "E-commerce",
     accent: "que vende",
     summary: "Tiendas online listas para vender, con pagos y gestión simple.",
     cover: cover("producto-celular"),
-    delivery: "Desde 3 semanas",
+    delivery: "Desde 15 días hábiles",
     about: "Creamos tu tienda online con catálogo, carrito y pagos en línea, para que vendas las 24 horas sin depender de marketplaces. Te entregamos un panel simple para gestionar productos, pedidos y stock.",
     includes: ["Catálogo con categorías y buscador", "Carrito y checkout optimizados para celular", "Pagos con tarjeta, Yape y Plin (Culqi, Izipay o Mercado Pago)", "Panel de productos y pedidos", "Avisos de pedido por WhatsApp y correo", "SEO para productos"],
     plans: [
-      { name: "Tienda esencial", min: 2500, max: 3500, summary: "Para empezar a vender en línea.", features: ["Hasta 50 productos", "Una pasarela de pago", "Envío con tarifa fija o recojo en tienda", "Cargamos tus primeros 20 productos"] },
+      { name: "Tienda", min: 2500, summary: "15 a 20 días hábiles", features: ["Hasta 5 secciones + tienda", "Hasta 50 productos cargados con foto", "Carrito y pago con tarjeta, Yape y Plin", "Envío fijo o recojo", "Panel completo y capacitación", "2 rondas de cambios"] },
       { name: "Tienda profesional", min: 3800, max: 5500, featured: true, summary: "Para catálogos grandes y más ventas.", features: ["Hasta 300 productos con tallas y colores", "Delivery con tarifas por distrito", "Cupones, ofertas y reportes de ventas", "Control de stock"] },
       { name: "Tienda a medida", min: 6000, summary: "Integrada a la operación de tu empresa.", features: ["Inventario en varios almacenes", "Boletas y facturas electrónicas (SUNAT)", "Integración con tu ERP o CRM", "Ventas mayoristas o marketplace"] },
     ],
-    extras: ["Mantenimiento y soporte: desde S/ 150 al mes", "Carga de productos adicionales: se cotiza por volumen", "La comisión por venta la cobra cada pasarela de pago"],
+    extras: ["Mantenimiento: S/80 al mes en Tienda; desde S/150 en las demás", "Producto adicional: S/20 por ítem en Tienda; en las demás se cotiza por volumen", "La comisión por venta la cobra cada pasarela de pago"],
     factors: [
       { title: "Cantidad de productos", detail: "Número de productos, categorías y variantes como tallas o colores." },
       { title: "Métodos de pago", detail: "Izipay, Mercado Pago, Culqi, Yape, Plin o transferencia." },
@@ -119,6 +125,7 @@ export const services: Service[] = [
   },
   {
     slug: "apps-moviles",
+    hint: "Ej.: una app para que mis clientes acumulen puntos",
     title: "Apps móviles",
     accent: "iOS y Android",
     summary: "Aplicaciones iOS y Android con experiencias fluidas.",
@@ -144,31 +151,37 @@ export const services: Service[] = [
   },
   {
     slug: "ia-y-automatizaciones",
+    hint: "Ej.: responder WhatsApp y agendar citas de mi clínica",
     title: "IA y automatizaciones",
     accent: "que trabajan por ti",
     summary: "Agentes, chatbots y flujos automáticos que hacen crecer tu empresa.",
     cover: cover("automatizacion-flujos"),
-    delivery: "Desde 1 semana",
-    about: "Implementamos chatbots y agentes de inteligencia artificial entrenados con la información de tu negocio, y automatizamos tareas repetitivas para que tu equipo se enfoque en vender y atender mejor. Se paga una instalación y una mensualidad que cubre el servicio funcionando.",
-    includes: ["Entrenado con la información de tu negocio", "Atención automática las 24 horas", "Derivación a una persona cuando hace falta", "Pruebas antes de publicar", "Reportes de conversaciones", "Capacitación a tu equipo"],
+    delivery: "Desde 10 días hábiles",
+    metaDescription: "Asistentes de WhatsApp con IA para negocios en Perú desde S/690, pago único. Responden, cotizan, agendan citas y toman pedidos. Mantenimiento opcional.",
+    ctaLabel: "Consultar disponibilidad",
+    about: "Un asistente que responde a tus clientes por WhatsApp con la información de tu negocio: precios, productos, horarios y promociones. Según el que elijas, también cotiza, agenda citas o toma pedidos. Pagas la instalación una sola vez; el mantenimiento es opcional.",
+    includes: ["Base de datos hecha para tu negocio", "Responde preguntas las 24 horas", "Alertas por Telegram", "Pasa el chat a una persona cuando hace falta", "Pruebas antes de activar", "Capacitación", "30 días de garantía por fallas", "Sin mensualidades obligatorias de Zebware"],
     plans: [
-      { name: "Asistente de WhatsApp", min: 1500, max: 2500, monthly: 150, summary: "Responde, comparte tu catálogo y agenda citas.", features: ["WhatsApp Business oficial", "Preguntas frecuentes, precios y catálogo", "Agenda de citas o reservas", "Hasta 2 flujos de atención"] },
-      { name: "Automatización de procesos", min: 2500, max: 4000, monthly: 250, featured: true, summary: "Conecta tus herramientas y elimina tareas manuales.", features: ["Asistente de IA en WhatsApp o web", "Cotizaciones, pedidos y recordatorios automáticos", "Conexión con Google Sheets, correo o CRM", "Hasta 5 flujos automatizados"] },
-      { name: "Agente a medida", min: 6000, monthly: 400, summary: "Integrado a los sistemas de tu empresa.", features: ["Varios canales: WhatsApp, web, Instagram", "Integración con tu CRM, ERP o base de datos", "Panel con métricas y conversaciones", "Flujos ilimitados"] },
+      { name: "Informativo", min: 690, max: 690, summary: "Si te repiten las mismas preguntas.", features: ["Hasta 20 preguntas", "Hasta 20 productos o servicios", "Te avisa por Telegram y te pasa el chat", "Entrega en 10 días hábiles"] },
+      { name: "Comercial", min: 1290, max: 1290, summary: "Si vendes con cotización.", features: ["Conoce al interesado y le cotiza", "Guarda los interesados en una hoja de Google", "Hasta 35 preguntas y 40 productos o servicios", "Entrega en 15 días hábiles"] },
+      { name: "Reservas", min: 1490, max: 1490, summary: "Si atiendes con cita.", features: ["Agenda, cambia y cancela citas", "Envía un recordatorio por cita", "Panel de citas con Google Calendar", "Hasta 45 preguntas y 30 servicios", "Entrega en 15 días hábiles"] },
+      { name: "Pedidos", min: 2490, max: 2490, summary: "Si vendes productos con recojo o delivery.", features: ["Arma el pedido y suma el delivery por zona", "Panel de pedidos en vivo, con estados", "Registro de pedidos y ventas por día", "Cambias precios y ocultas agotados", "Hasta 70 preguntas y 100 productos", "Entrega en 20 días hábiles"] },
+      { name: "Completo", min: 3490, max: 3490, summary: "Si cotizas, atiendes con cita y vendes productos.", features: ["Todo lo de Comercial, Reservas y Pedidos", "Panel de citas y panel de pedidos", "Hasta 100 preguntas y 150 productos o servicios", "3 personas reciben alertas", "Entrega en 30 días hábiles"] },
     ],
-    extras: ["La mensualidad incluye hosting, monitoreo y ajustes", "Uso de IA y mensajes de WhatsApp sobre el límite del plan: según consumo", "Nuevos flujos después de la entrega: se cotizan aparte"],
+    extras: ["Meta (WhatsApp), IA y servidor: los pagas directo a cada proveedor", "Revisión suelta: S/70 hasta 10 cambios; S/120 hasta 20 en Pedidos y Completo", "Otra persona que recibe alertas: S/50", "10 preguntas más: S/100", "20 productos o servicios más: S/100", "Otra agenda: S/200", "Otro idioma: S/200", "Entender notas de voz: S/250", "Otro local en Informativo, Comercial o Reservas: S/350", "CRM, caja, ERP, cobros en línea u otra automatización: se cotiza"],
     factors: [
-      { title: "Canales", detail: "WhatsApp, web, Instagram, Messenger o varios a la vez." },
-      { title: "Flujos a automatizar", detail: "Cada proceso automatizado (citas, cotizaciones, pedidos) suma configuración." },
-      { title: "Integraciones", detail: "Conexión con tu CRM, ERP, agenda, base de datos o sistema propio." },
-      { title: "Entrenamiento", detail: "Cantidad de documentos, catálogos y casos que debe aprender la IA." },
-      { title: "Volumen de conversaciones", detail: "Define el consumo mensual de la API de IA y de WhatsApp Business." },
-      { title: "Soporte mensual", detail: "Ajustes, nuevas respuestas y monitoreo continuo." },
+      { title: "Lo que hará el asistente", detail: "Responder preguntas, cotizar, agendar citas o tomar pedidos." },
+      { title: "Preguntas", detail: "Cuántos temas distintos debe saber responder sobre tu negocio." },
+      { title: "Productos o servicios", detail: "Cuántos cargamos con su precio en tu base de datos." },
+      { title: "Panel", detail: "Reservas incluye panel de citas; Pedidos, panel de pedidos; Completo, los dos." },
+      { title: "Locales y agendas", detail: "Cada local o calendario adicional suma configuración y pruebas." },
+      { title: "Integraciones", detail: "Conectar tu CRM, caja, ERP o cobros en línea se cotiza aparte." },
     ],
     examples: [examples.mfh],
   },
   {
     slug: "invitaciones-digitales",
+    hint: "Ej.: una invitación de boda para 120 invitados",
     title: "Invitaciones digitales",
     accent: "que sorprenden",
     summary: "Invitaciones interactivas que sorprenden a tus invitados.",
@@ -196,9 +209,72 @@ export const services: Service[] = [
 
 export const findService = (slug: string) => services.find((service) => service.slug === slug);
 
+export const webPlanComparisonGroups = [
+  {
+    category: "Diseño",
+    rows: [
+      { feature: "Secciones de productos o servicios", values: ["1", "Hasta 4", "Hasta 5 + catálogo", "Hasta 5 + tienda"] },
+      { feature: "Productos o servicios cargados con foto", values: ["Hasta 6", "Hasta 20", "Hasta 40", "Hasta 50"] },
+      { feature: "Tu logo y colores", values: ["✓", "✓", "✓", "✓"] },
+      { feature: "Textos ordenados por nosotros", values: ["—", "✓", "✓", "✓"] },
+      { feature: "Buscador de productos o servicios", values: ["—", "—", "✓", "✓"] },
+      { feature: "Opciones por producto: tamaño, talla, sabor", values: ["—", "—", "✓", "✓"] },
+    ],
+  },
+  {
+    category: "WhatsApp y contacto",
+    rows: [
+      { feature: "WhatsApp flotante", values: ["✓", "✓", "✓", "✓"] },
+      { feature: "WhatsApp en cada producto o servicio", values: ["✓", "✓", "✓", "Para dudas"] },
+      { feature: "Mensajes: cotizar · reservar · delivery", values: ["—", "✓", "✓", "✓"] },
+      { feature: "Pedido completo por WhatsApp", values: ["—", "—", "✓", "—"] },
+      { feature: "Mapa + “Cómo llegar”", values: ["✓", "✓", "✓", "✓"] },
+      { feature: "Llamar · redes · formulario", values: ["✓", "✓", "✓", "✓"] },
+    ],
+  },
+  {
+    category: "Ventas en línea",
+    rows: [
+      { feature: "Carrito", values: ["—", "—", "Lista a WhatsApp", "✓"] },
+      { feature: "Pago con tarjeta · Yape · Plin", values: ["—", "—", "—", "✓"] },
+    ],
+  },
+  {
+    category: "Google y resultados",
+    rows: [
+      { feature: "Perfil de Google configurado", values: ["—", "✓", "✓", "✓"] },
+      { feature: "Reseñas de Google en tu web", values: ["—", "✓", "✓", "✓"] },
+      { feature: "Velocidad medida", values: ["—", "✓", "✓", "✓"] },
+      { feature: "Reporte de clics a los 30 días", values: ["—", "✓", "✓", "✓"] },
+    ],
+  },
+  {
+    category: "Servicio",
+    rows: [
+      { feature: "Tú editas", values: ["—", "—", "Precios y agotados", "Panel completo"] },
+      { feature: "Capacitación", values: ["—", "—", "Video 30 min", "✓"] },
+      { feature: "Rondas de cambios", values: ["1", "1", "2", "2"] },
+      { feature: "Corrección de fallas", values: ["15 días", "15 días", "30 días", "30 días"] },
+      { feature: "Dominio y hosting", values: ["Aparte", "Aparte", "Aparte", "Aparte"] },
+    ],
+  },
+  {
+    category: "Plazo de entrega",
+    rows: [
+      { feature: "Días hábiles desde tu material", values: ["3 días", "5–7 días", "10 días", "15–20 días"] },
+    ],
+  },
+] satisfies { category: string; rows: { feature: string; values: [string, string, string, string] }[] }[];
+
+export const webPlanComparisonNotes = [
+  { title: "Catálogo", detail: "Pedido con cantidad, fecha y recojo o delivery por distrito. No incluye pago en línea, stock automático ni facturación electrónica." },
+  { title: "Tienda", detail: "Envío fijo o recojo y pasarela configurada. Requiere RUC y cuenta bancaria. No incluye comisión de pasarela, facturación electrónica ni couriers. El plazo suma la aprobación de la pasarela." },
+  { title: "¿Diseño único, reservas o un sistema?", detail: "Lo cotizamos a medida." },
+];
+
 const groupThousands = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-export const formatPrice = (value: number) => `S/ ${groupThousands(value)}`;
+export const formatPrice = (value: number) => `S/${groupThousands(value)}`;
 
 export const formatPlanPrice = (plan: ServicePlan) =>
-  plan.max ? `${formatPrice(plan.min)} – ${groupThousands(plan.max)}` : `Desde ${formatPrice(plan.min)}`;
+  plan.max === plan.min ? formatPrice(plan.min) : plan.max ? `${formatPrice(plan.min)} – ${groupThousands(plan.max)}` : `Desde ${formatPrice(plan.min)}`;

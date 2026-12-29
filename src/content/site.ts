@@ -18,11 +18,11 @@ export const socials = [
 export const faqs = [
   {
     question: "¿Cuánto cuesta una página web en Perú?",
-    answer: "Una web informativa cuesta entre S/ 1,200 y 1,800, y una web con panel administrativo entre S/ 2,500 y 3,800 (sin IGV). Como referencia: tiendas online desde S/ 2,500, apps desde S/ 2,500 (app web) o S/ 8,000 (publicada en tiendas), asistentes de IA desde S/ 1,500 más mensualidad e invitaciones digitales desde S/ 150. El precio final depende del alcance: número de páginas, panel administrativo, integraciones o pagos. Te enviamos una cotización clara y sin costo en menos de 24 horas.",
+    answer: "Express S/390, Negocio S/690 y Catálogo S/1,390. Tiendas online desde S/2,500. Los proyectos a medida se cotizan aparte. Apps desde S/ 2,500 (app web) o S/ 8,000 (publicada en tiendas), asistentes de WhatsApp con IA desde S/690, pago único, e invitaciones digitales desde S/ 150. Te enviamos una cotización clara y sin costo en menos de 24 horas.",
   },
   {
     question: "¿Cuánto tarda en estar lista mi web?",
-    answer: "Una página web estándar suele entregarse desde siete días hábiles desde el inicio acordado. Proyectos más grandes, como e-commerce, apps o integraciones, pueden tomar más tiempo; siempre fijamos la fecha de entrega antes de comenzar.",
+    answer: "Desde 3 días hábiles, contados desde el adelanto y la entrega de todo tu material.",
   },
   {
     question: "¿Qué servicios ofrece Zebware?",
@@ -34,7 +34,7 @@ export const faqs = [
   },
   {
     question: "¿Cómo se realiza el pago?",
-    answer: "En Perú trabajamos con un adelanto al inicio y el saldo a la entrega, por Yape, Plin o transferencia bancaria. Para clientes del extranjero usamos transferencia internacional o la plataforma que acordemos.",
+    answer: "Para webs: 50% al empezar y 50% antes de publicar, por Yape, Plin o transferencia bancaria. Para clientes del extranjero usamos transferencia internacional o la plataforma que acordemos.",
   },
   {
     question: "¿Qué necesito para empezar?",

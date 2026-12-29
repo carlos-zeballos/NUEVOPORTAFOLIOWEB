@@ -10,6 +10,7 @@ import { INTRO_SCROLL_VH, introPhases, QUESTION_DELAY } from "./tunnel/tunnelCon
 import { SiteMenu } from "./SiteMenu";
 import { ContactIcons } from "./ContactIcons";
 import { CursorTag } from "./ui/cursor-tag";
+import { contact } from "../content/site";
 import { PROFILE_PATH } from "../lib/router";
 import { hasFastWebGL, whenIdle, whenInteracted } from "../lib/idle";
 import "./HeroSection.css";
@@ -66,7 +67,7 @@ export function HeroSection() {
     return whenIdle(() => setShowTunnel(true));
   }, []);
 
-  const exploreRef = useRef<HTMLButtonElement>(null);
+  const quoteRef = useRef<HTMLAnchorElement>(null);
   const profileRef = useRef<HTMLAnchorElement>(null);
   const explore = () => transitionTo("#servicios");
 
@@ -193,16 +194,16 @@ export function HeroSection() {
           <div className="zh-title" data-copy><HeroCylinderTitle /></div>
           <p className="zh-lead" data-copy>Diseñamos y desarrollamos software a medida para negocios en todo el Perú.</p>
           <div className="zh-actions" data-copy>
-            <button ref={exploreRef} className="zh-btn" type="button" onClick={explore} disabled={isTransitioning}>
-              <span>Explorar web</span>
+            <a ref={quoteRef} className="zh-btn zh-btn--solid" href={contact.whatsapp} target="_blank" rel="noreferrer">
+              <span>Cotizar gratis</span>
               <ArrowRight aria-hidden="true" />
-            </button>
+            </a>
             <a ref={profileRef} className="zh-btn" href={PROFILE_PATH} onClick={openProfile}>
               <span>Perfil profesional</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <CursorTag targetRef={exploreRef} className="bg-[#03ea00] text-[#050505]">Ir a<br />servicios</CursorTag>
+          <CursorTag targetRef={quoteRef}>Por<br />WhatsApp</CursorTag>
           <CursorTag targetRef={profileRef} className="bg-[#03ea00] text-[#050505]">Conoce a<br />Carlos</CursorTag>
         </div>
       </div>

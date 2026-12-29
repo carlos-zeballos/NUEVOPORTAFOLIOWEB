@@ -88,6 +88,8 @@
 .zh-btn{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:0 20px;border:1px solid rgba(3,234,0,.75);background:rgba(3,5,4,.4);color:#f2f5f2;font-family:"Space Grotesk","Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:left;text-decoration:none;cursor:pointer;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
 .zh-btn svg{flex:none;width:18px;height:18px;color:#03ea00;transition:transform .3s ease}
 .zh-btn:hover{border-color:#03ea00;background:rgba(3,234,0,.1);box-shadow:0 0 30px rgba(3,234,0,.18)}
+.zh-btn--solid,.zh-btn--solid:hover{background:#03ea00;color:#050505}
+.zh-btn--solid svg{color:#050505}
 .zh-btn:hover svg{transform:translateX(3px)}
 .zh-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .zh-btn:disabled{cursor:default}

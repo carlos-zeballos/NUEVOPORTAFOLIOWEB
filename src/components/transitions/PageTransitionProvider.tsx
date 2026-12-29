@@ -137,7 +137,11 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const onPopState = (event: PopStateEvent) => navigateTo(window.location.pathname, { fromHistory: true, restoreY: event.state?.y });
+    const onPopState = (event: PopStateEvent) => {
+      // In-page anchors (#section) also fire popstate; only a new path is a page change.
+      if (!hasPendingRoute()) return;
+      navigateTo(window.location.pathname, { fromHistory: true, restoreY: event.state?.y });
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [navigateTo]);

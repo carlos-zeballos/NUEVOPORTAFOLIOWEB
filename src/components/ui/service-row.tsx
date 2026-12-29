@@ -70,7 +70,7 @@ export function ServiceRow({ number, title, description, price, image, variant, 
       <span data-row-content className="relative z-10 font-mono text-sm font-semibold text-primary group-hover:text-black lg:text-base">({number})</span>
       <span data-row-content className="relative z-10 min-w-0">
         <h3 className="block overflow-hidden"><span ref={titleRef} className="block text-[clamp(1.1rem,5.4vw,1.4rem)] font-semibold leading-[1.12] sm:text-[clamp(1.4rem,min(3.3vw,5svh),3.4rem)] sm:leading-none uppercase tracking-[-0.05em] text-white group-hover:text-black">{title}</span></h3>
-        <span className="mt-[clamp(0.2rem,0.8svh,0.5rem)] block max-w-[34rem] text-xs leading-snug text-white/50 group-hover:text-black/70 sm:text-sm">{description}{price && <b className="ml-2 whitespace-nowrap font-semibold text-primary group-hover:text-black">· Desde {price}</b>}</span>
+        <span className="mt-[clamp(0.2rem,0.8svh,0.5rem)] block max-w-[40rem] text-xs leading-snug text-white/50 group-hover:text-black/70 sm:text-sm">{description}{price && <b className="mt-1 block font-semibold text-primary group-hover:text-black">Desde {price}</b>}</span>
       </span>
       <span data-row-content className="relative z-10 text-3xl text-white transition-transform duration-300 group-hover:-rotate-45 group-hover:text-black sm:text-5xl">→</span>
       <span data-bar className="pointer-events-none absolute inset-0 z-20 origin-left scale-x-0 bg-primary" aria-hidden="true" />
