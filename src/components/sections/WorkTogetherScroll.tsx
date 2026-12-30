@@ -23,8 +23,8 @@ const map = (v: number, start: number, end: number) => clamp((v - start) / (end 
 const easeOut = (v: number) => 1 - Math.pow(1 - v, 3);
 const lerp = (start: number, end: number, v: number) => start + (end - start) * v;
 
-const pinLength = 1700;
-const inviteExitShare = 0.55;
+const PIN_LENGTH = 1700;
+const INVITE_EXIT_SHARE = 0.55;
 const inviteLinger = 0.45;
 
 const leftWord = <><tspan className="fill-[#03EA00]">¡</tspan>TRABAJEMOS</>;
@@ -44,6 +44,12 @@ export function WorkTogetherScroll() {
     const invite = root.querySelector<HTMLElement>("[data-conversemos]");
     const inviteStage = root.querySelector<HTMLElement>("[data-conversemos-stage]");
     if (!phrase || !leftText || !rightText || !broken || !invite || !inviteStage) return;
+
+    const short = window.matchMedia("(max-width: 768px)").matches;
+    const still = short && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /** Phones and small tablets scroll half the distance; every phase keeps its share of it. */
+    const pinLength = short ? PIN_LENGTH / 2 : PIN_LENGTH;
+    const inviteExitShare = short ? INVITE_EXIT_SHARE / 2 : INVITE_EXIT_SHARE;
 
     let entry = 0;
     let pinned = 0;
@@ -93,6 +99,12 @@ export function WorkTogetherScroll() {
     };
 
     centerPhrase();
+    if (still) {
+      render(0.45);
+      inviteStage.style.visibility = "hidden";
+      document.fonts.ready.then(centerPhrase);
+      return;
+    }
     render(0);
     document.fonts.ready.then(() => {
       centerPhrase();

@@ -16,6 +16,16 @@ function jumpToTarget(target: string) {
   return true;
 }
 
+/** The page may still be downloading when the curtain opens, so its section is awaited for a while. */
+function jumpWhenReady(target: string, path = window.location.pathname, giveUpAt = performance.now() + 15000) {
+  if (jumpToTarget(target) || performance.now() > giveUpAt) return;
+  requestAnimationFrame(() => {
+    if (window.location.pathname !== path) return;
+    if (document.querySelector(target)) ScrollTrigger.refresh();
+    jumpWhenReady(target, path, giveUpAt);
+  });
+}
+
 type NavigateOptions = { target?: string; fromHistory?: boolean; restoreY?: number };
 
 function announceCompletion(target: string) {
@@ -128,7 +138,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       scrollController.lenis?.scrollTo(0, { immediate: true, force: true });
       requestAnimationFrame(() => requestAnimationFrame(() => {
         ScrollTrigger.refresh();
-        if (target) jumpToTarget(target);
+        if (target) jumpWhenReady(target);
         else if (typeof restoreY === "number" && restoreY > 0) scrollToTarget(restoreY, { immediate: true });
       }));
     }, 0.32);

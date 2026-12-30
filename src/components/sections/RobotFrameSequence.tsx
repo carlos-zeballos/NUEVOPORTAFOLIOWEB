@@ -14,6 +14,8 @@ const videoSourceMobile = new URL("../../public/Assets/robot-scroll-mobile.mp4",
 /** First frame (8 KB) shown while the video downloads, so slow phones never see an empty black stage. */
 const videoPoster = new URL("../../public/Assets/robot-scroll-poster.webp", import.meta.url).href;
 const mobileQuery = "(max-width: 767px)";
+/** Phones and small tablets scroll half the distance through the pinned scenes. */
+const shortScrollQuery = "(max-width: 768px)";
 const sequenceLimit = 6;
 const message = "Usamos el ingenio humano y la inteligencia artificial para darte el mejor resultado.";
 const greenWords = new Set(["ingenio", "inteligencia", "resultado."]);
@@ -31,8 +33,10 @@ export function RobotFrameSequence() {
 
     const motionOff = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobile = window.matchMedia(mobileQuery).matches;
-    const followRate = motionOff ? 60 : 3.2;
-    const maxSpeed = motionOff ? 100 : 0.38;
+    const short = window.matchMedia(shortScrollQuery).matches;
+    const still = motionOff && short;
+    const followRate = motionOff ? 60 : short ? 5 : 3.2;
+    const maxSpeed = motionOff ? 100 : short ? 0.76 : 0.38;
     let targetProgress = 0;
     let targetTime = 0;
     let rafId = 0;
@@ -96,10 +100,16 @@ export function RobotFrameSequence() {
       initiativeTimeline = gsap.timeline({ paused: true })
         .fromTo("[data-video-initiative]", { autoAlpha: 0, x: -35 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: "power3.out" })
         .fromTo("[data-video-initiative-arrow]", { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.22);
+      if (still) {
+        messageTimeline.progress(1);
+        initiativeTimeline.progress(1);
+        messageTimeline = initiativeTimeline = null;
+        return;
+      }
       ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: "+=210%",
+        end: short ? "+=105%" : "+=210%",
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,

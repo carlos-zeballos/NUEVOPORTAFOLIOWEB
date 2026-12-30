@@ -5,6 +5,7 @@ import { PageTransitionProvider } from "./components/transitions/PageTransitionP
 import { SmoothScroll } from "./components/scroll/SmoothScroll";
 import { ServicesSection } from "./components/sections/ServicesSection";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { WorksSection } from "./components/sections/WorksSection";
 import { ClosingSection } from "./components/sections/ClosingSection";
 import { FaqSection } from "./components/sections/FaqSection";
 import { ContactSection } from "./components/sections/ContactSection";
@@ -38,13 +39,14 @@ function Landing({ unknown = false }: { unknown?: boolean }) {
       <main>
         <HeroSection />
         <ServicesSection />
+        <WorksSection />
         <ClosingSection />
         <ContactSection />
         <LayeredTextSection />
         <FaqSection />
       </main>
       <SiteFooter />
-      <FloatingWhatsApp showAfter={2} />
+      <FloatingWhatsApp showAfter={0} />
     </div>
   );
 }

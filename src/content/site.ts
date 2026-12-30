@@ -3,6 +3,7 @@ import { WhatsAppIcon } from "../components/ui/whatsapp-icon";
 
 export const contact = {
   whatsapp: "https://wa.me/51946691999?text=Hola%20Zebware%2C%20quiero%20cotizar%20un%20proyecto",
+  whatsappWeb: "https://wa.me/51946691999?text=Hola%20Zebware%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web",
   phone: "+51 946 691 999",
   email: "carlos.fernando.zeballos@gmail.com",
   city: "Arequipa, Perú",
@@ -18,7 +19,7 @@ export const socials = [
 export const faqs = [
   {
     question: "¿Cuánto cuesta una página web en Perú?",
-    answer: "Express S/390, Negocio S/690 y Catálogo S/1,390. Tiendas online desde S/2,500. Los proyectos a medida se cotizan aparte. Apps desde S/ 2,500 (app web) o S/ 8,000 (publicada en tiendas), asistentes de WhatsApp con IA desde S/690, pago único, e invitaciones digitales desde S/ 150. Te enviamos una cotización clara y sin costo en menos de 24 horas.",
+    answer: "Express S/390, Negocio S/690 y Catálogo S/1,390. Tiendas online desde S/2,500. Los proyectos a medida se cotizan aparte. Apps desde S/2,500 (app web) o S/8,000 (publicada en tiendas), asistentes de WhatsApp con IA desde S/690, pago único, e invitaciones digitales desde S/150. Te enviamos una cotización clara y sin costo en menos de 24 horas.",
   },
   {
     question: "¿Cuánto tarda en estar lista mi web?",

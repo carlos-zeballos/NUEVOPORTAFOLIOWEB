@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent, type UIEvent } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
@@ -122,6 +122,7 @@ function WhatsAppForm({ service, plan, onPlanChange }: { service: Service; plan:
       timing,
       message: details.trim(),
     }, startedAt.current, honeypot);
+    trackEvent("whatsapp_click", { button: "Formulario del servicio" });
     trackEvent("generate_lead", { service: service.slug, plan: plan || "sin plan" });
     setSent(true);
   };
@@ -174,6 +175,11 @@ function WhatsAppForm({ service, plan, onPlanChange }: { service: Service; plan:
     </form>
   );
 }
+
+/** The edge shadow says "there is more"; it goes away at the last column. */
+const markTableEnd = ({ currentTarget: table }: UIEvent<HTMLDivElement>) => {
+  table.parentElement?.classList.toggle("is-end", table.scrollLeft + table.clientWidth >= table.scrollWidth - 8);
+};
 
 export function ServicePage({ service }: { service: Service }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -271,7 +277,7 @@ export function ServicePage({ service }: { service: Service }) {
                   <strong>{formatPrice(service.priceFrom)}</strong>
                   <small>{service.delivery}{isAssistants && " · pago único"}</small>
                 </div>
-                <div className="sv-actions" data-sv-hero>
+                <div className="sv-actions" data-sv-hero data-wa-zone>
                   <a className="zc-button sv-button-solid" href="#cotizar" onClick={toForm}>Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
                   <a className="zc-button" href="#ejemplos" onClick={(event) => { event.preventDefault(); scrollToTarget("#ejemplos", { duration: 1.2 }); }}>Ver ejemplos</a>
                 </div>
@@ -281,13 +287,13 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </section>
 
-        <section className="sv-plans" aria-labelledby="sv-plans-title">
+        <section id="planes" className="sv-plans" aria-labelledby="sv-plans-title">
           <div className="sv-plans-head" data-sv-reveal>
             <h2 id="sv-plans-title" className="sv-kicker"><span />Planes y precios</h2>
-            <p className="sv-plans-lead">Precios en soles. Te enviamos una cotización exacta según lo que necesites.</p>
+            <p className="sv-plans-lead">{service.plansLead ?? "Precios en soles. Te enviamos una cotización exacta según lo que necesites."}</p>
             {comparison && <a className="zc-button sv-compare-link" href="#comparativo-planes" onClick={toComparison}>Ver cuadro comparativo <span aria-hidden="true">↓</span></a>}
           </div>
-          <div className={`sv-plans-grid${service.plans.length === 5 ? " is-five" : ""}`}>
+          <div data-wa-zone className={`sv-plans-grid${service.plans.length === 5 ? " is-five" : ""}`}>
             {service.plans.map((item) => (
               <article key={item.name} className={`sv-plan${item.featured ? " is-featured" : ""}`} data-sv-reveal>
                 {item.featured && <span className="sv-plan-badge">Recomendado</span>}
@@ -303,12 +309,13 @@ export function ServicePage({ service }: { service: Service }) {
             ))}
           </div>
           {comparison && (
-            <section id="comparativo-planes" className="sv-comparison" aria-labelledby="sv-comparison-title" data-sv-reveal>
+            <section id="comparativo-planes" className="sv-comparison" data-wa-zone aria-labelledby="sv-comparison-title" data-sv-reveal>
               <div className="sv-comparison-head">
                 <h3 id="sv-comparison-title">Compara y elige</h3>
                 <p>Revisa de un vistazo qué incluye cada plan. En celular, desliza la tabla para ver todas las opciones.</p>
               </div>
-              <div className="sv-comparison-scroll" role="region" aria-label="Cuadro comparativo de planes" tabIndex={0}>
+              <div className="sv-comparison-frame">
+              <div className="sv-comparison-scroll" onScroll={markTableEnd} role="region" aria-label="Cuadro comparativo de planes" tabIndex={0}>
                 <table className={`sv-comparison-table${comparison.plans.length === 5 ? " is-five" : ""}`}>
                   <caption className="sr-only">Comparación de los planes {listOf(comparison.plans.map((item) => item.name))}</caption>
                   <thead>
@@ -340,6 +347,7 @@ export function ServicePage({ service }: { service: Service }) {
                     </tbody>
                   ))}
                 </table>
+              </div>
               </div>
               <ul className="sv-comparison-notes">
                 {comparison.notes.map((note) => <li key={note.title}><strong>{note.title}</strong> {note.detail}</li>)}

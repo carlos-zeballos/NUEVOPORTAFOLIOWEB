@@ -14,3 +14,5 @@
 
 @media(max-width:800px){.fx-header{top:calc(76px + 1.25rem);left:20px;font-size:clamp(1.6rem,7.6vw,2.5rem)}.fx-content{grid-template-columns:1fr;padding:clamp(7rem,19vh,10rem) 20px clamp(5rem,14vh,8rem)}.fx-title{width:min(88vw,580px);font-size:clamp(2.15rem,10.5vw,4.15rem);line-height:.96}.fx-footer{bottom:clamp(2.25rem,7vh,4rem)}.fx-bg:first-child img{object-position:62% center}.fx-bg:first-child .fx-bg-overlay{background:linear-gradient(180deg,rgba(2,4,3,.42),rgba(2,4,3,.14) 42%,rgba(2,4,3,.48))}}
 @media(prefers-reduced-motion:reduce){.fx *{scroll-behavior:auto!important}}
+/* Half the scroll per scene on phones and small tablets. */
+@media(max-width:768px){.fx{--fx-step:42.5svh}}

@@ -34,6 +34,7 @@ function ContactForm() {
     ].join("\n");
     window.open(`https://wa.me/51946691999?text=${encodeURIComponent(message)}`, "_blank", "noopener");
     void sendLead(fields, startedAt.current, value(HONEYPOT_FIELD));
+    trackEvent("whatsapp_click", { button: "Formulario de contacto" });
     trackEvent("generate_lead", { service: fields.service });
     setSent(true);
   };

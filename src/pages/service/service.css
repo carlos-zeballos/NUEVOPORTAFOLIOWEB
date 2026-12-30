@@ -95,6 +95,7 @@
 .sv-comparison-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
 .sv-comparison-head h3{margin:0;font-family:"Space Grotesk","Inter",sans-serif;font-size:clamp(16px,1.4vw,20px);font-weight:700;color:#f2f5f2}
 .sv-comparison-head p{max-width:520px;margin:0;font-size:12.5px;line-height:1.55;color:rgba(235,242,237,.58)}
+.sv-comparison-frame{position:relative}
 .sv-comparison-scroll{overflow-x:auto;border:1px solid rgba(255,255,255,.1);overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
 .sv-comparison-scroll:focus-visible{outline:2px solid #03ea00;outline-offset:3px}
 .sv-comparison-table{width:100%;min-width:980px;border-collapse:collapse;text-align:left}
@@ -203,10 +204,15 @@
   .sv-plan-summary{min-height:0}
   .sv-plans-lead{margin-bottom:6px}
   .sv-compare-link{margin:0 0 24px}
-  .sv-comparison-table{min-width:620px}
-  .sv-comparison-table th,.sv-comparison-table td{padding:12px 10px}
-  .sv-comparison-table thead th:first-child,.sv-comparison-table tbody tr:not(.sv-comparison-category) th[scope="row"]{min-width:0;width:136px}
-  .sv-comparison-table thead th:not(:first-child),.sv-comparison-table.is-five thead th:not(:first-child){min-width:112px}
+  .sv-comparison-frame::after{content:"";position:absolute;z-index:2;top:0;right:0;bottom:0;width:44px;background:linear-gradient(90deg,transparent,rgba(3,5,4,.92));box-shadow:inset -2px 0 0 rgba(3,234,0,.45);pointer-events:none;transition:opacity .3s ease}
+  .sv-comparison-frame.is-end::after{opacity:0}
+  .sv-comparison-table{min-width:504px}
+  .sv-comparison-table.is-five{min-width:620px}
+  .sv-comparison-table th,.sv-comparison-table td{padding:12px 8px}
+  .sv-comparison-table thead th:first-child,.sv-comparison-table tbody tr:not(.sv-comparison-category) th[scope="row"]{min-width:0;width:104px}
+  .sv-comparison-table thead th:not(:first-child),.sv-comparison-table.is-five thead th:not(:first-child){min-width:98px}
+  .sv-comparison-plan-name{font-size:14px}
+  .sv-comparison-badge{letter-spacing:.02em}
   .sv-hero .zc-title{font-size:clamp(2.2rem,10.5vw,3.4rem)}
   .sv-hero .zc-title.is-long{font-size:clamp(1.3rem,7vw,3.4rem)}
 }
@@ -216,3 +222,6 @@
   .sv-hero .zc-title.is-long{font-size:6vw}
   .sv-chat-phone{height:560px}
 }
+
+/* Links from the home land here: clear the fixed header. */
+#planes,#ejemplos{scroll-margin-top:100px}

@@ -45,6 +45,8 @@ export type Service = {
   /** What every plan includes. */
   includes: string[];
   plans: ServicePlan[];
+  /** Replaces the sentence next to "Planes y precios". */
+  plansLead?: string;
   /** Costs that are quoted apart from the plans. */
   extras: string[];
   factors: { title: string; detail: string }[];
@@ -75,18 +77,19 @@ export const services: Service[] = [
     slug: "paginas-web",
     hint: "Ej.: una web para mi clínica con reservas en línea",
     title: "Páginas web",
-    accent: "a medida",
+    accent: "para tu negocio",
     summary: "Sitios rápidos y memorables que convierten visitas en clientes.",
     cover: cover("navegador-vidrio"),
     delivery: "Desde 3 días hábiles",
-    about: "Diseñamos y desarrollamos tu página web desde cero, optimizada para Google y lista para recibir clientes por WhatsApp o formulario. ¿Necesitas un diseño único, reservas o un sistema? Lo cotizamos a medida.",
+    about: "Creamos tu página web con tu logo, tus colores y tus productos o servicios, lista para recibir clientes por WhatsApp o formulario. ¿Necesitas un diseño único, reservas o un sistema? Lo cotizamos a medida.",
     includes: ["Inicio, Nosotros, Servicios y Contacto", "Adaptada a celular", "Tu logo y colores", "WhatsApp con mensaje listo", "Mapa y “Cómo llegar”", "Llamadas", "Redes sociales", "Formulario"],
     plans: [
       { name: "Express", min: 390, max: 390, summary: "3 días hábiles", features: ["1 sección de productos o servicios", "Hasta 6 productos o servicios con foto", "WhatsApp en cada uno", "1 ronda de cambios"] },
       { name: "Negocio", min: 690, max: 690, featured: true, summary: "5 a 7 días hábiles", features: ["Hasta 4 secciones", "Hasta 20 productos o servicios con foto", "Textos ordenados por nosotros", "Perfil de Google y reseñas en tu web", "Velocidad medida y reporte de clics a los 30 días", "1 ronda de cambios"] },
       { name: "Catálogo", min: 1390, max: 1390, summary: "10 días hábiles", features: ["Todo lo de Negocio", "Hasta 5 secciones + catálogo", "Hasta 40 productos o servicios con foto", "Buscador y opciones: tamaño, talla, sabor", "Pedido completo por WhatsApp", "Editas precios y agotados", "2 rondas de cambios"] },
     ],
-    extras: ["Producto o servicio adicional: S/10 por ítem en Express y Negocio, S/20 en Catálogo y Tienda", "Actualización después de publicar: S/15 por ítem", "Idioma adicional: desde S/ 400", "Dominio y hosting: aparte y a tu nombre, por tu seguridad. Te asesoramos para contratarlos al mejor precio.", "Mantenimiento: S/80 al mes, hasta 5 actualizaciones"],
+    plansLead: "Precios en soles. Precio final, no se suma IGV. ¿Necesitas algo distinto? Te enviamos una cotización exacta.",
+    extras: ["Producto o servicio adicional: S/10 por ítem en Express y Negocio, S/20 en Catálogo y Tienda", "Actualización después de publicar: S/15 por ítem", "Idioma adicional: desde S/400", "Dominio y hosting: aparte y a tu nombre, por tu seguridad. Te asesoramos para contratarlos al mejor precio.", "Mantenimiento: S/80 al mes, hasta 5 actualizaciones"],
     factors: [
       { title: "Páginas y secciones", detail: "Una web de una sola página no cuesta lo mismo que un sitio con varias páginas internas." },
       { title: "Panel administrativo", detail: "Si necesitas editar tú mismo textos, fotos, productos o publicaciones." },
@@ -112,7 +115,8 @@ export const services: Service[] = [
       { name: "Tienda profesional", min: 3800, max: 5500, featured: true, summary: "Para catálogos grandes y más ventas.", features: ["Hasta 300 productos con tallas y colores", "Delivery con tarifas por distrito", "Cupones, ofertas y reportes de ventas", "Control de stock"] },
       { name: "Tienda a medida", min: 6000, summary: "Integrada a la operación de tu empresa.", features: ["Inventario en varios almacenes", "Boletas y facturas electrónicas (SUNAT)", "Integración con tu ERP o CRM", "Ventas mayoristas o marketplace"] },
     ],
-    extras: ["Mantenimiento: S/80 al mes en Tienda; desde S/150 en las demás", "Producto adicional: S/20 por ítem en Tienda; en las demás se cotiza por volumen", "La comisión por venta la cobra cada pasarela de pago"],
+    plansLead: "Precios en soles, no se suma IGV. ¿Necesitas algo distinto? Te enviamos una cotización exacta.",
+    extras: ["Dominio y hosting: aparte y a tu nombre, por tu seguridad. Te asesoramos para contratarlos al mejor precio.", "Para cobrar en línea necesitas RUC y cuenta bancaria.", "Mantenimiento: S/80 al mes en Tienda; desde S/150 en las demás", "Producto adicional: S/20 por ítem en Tienda; en las demás se cotiza por volumen", "La comisión por venta la cobra cada pasarela de pago"],
     factors: [
       { title: "Cantidad de productos", detail: "Número de productos, categorías y variantes como tallas o colores." },
       { title: "Métodos de pago", detail: "Izipay, Mercado Pago, Culqi, Yape, Plin o transferencia." },
@@ -194,7 +198,7 @@ export const services: Service[] = [
       { name: "Invitación premium", min: 300, max: 450, featured: true, summary: "Con invitados con nombre y control de asistencia.", features: ["Invitación personalizada por invitado", "Panel para ver quién confirmó", "Mesa de regalos y hospedaje", "Animación de apertura a medida"] },
       { name: "Evento corporativo", min: 600, summary: "Para lanzamientos, congresos y eventos de empresa.", features: ["Registro de asistentes con base de datos", "Acreditación con código QR", "Identidad visual de tu marca", "Agenda y ponentes"] },
     ],
-    extras: ["Dominio propio (ej. tu-boda.com): desde S/ 80 al año", "Entrega urgente en 48 horas: +30%"],
+    extras: ["Dominio propio (ej. tu-boda.com): desde S/80 al año", "Entrega urgente en 48 horas: +30%"],
     factors: [
       { title: "Secciones", detail: "Itinerario, dress code, mesa de regalos, hospedaje y más." },
       { title: "Animaciones", detail: "Efectos de apertura, transiciones y detalles interactivos." },
@@ -206,6 +210,9 @@ export const services: Service[] = [
     examples: [examples.boda],
   },
 ].map(withPrice);
+
+/** Projects shown on the home page. */
+export const featuredWorks: ServiceExample[] = [examples.mirasol, examples.arteMichell, examples.ayd];
 
 export const findService = (slug: string) => services.find((service) => service.slug === slug);
 

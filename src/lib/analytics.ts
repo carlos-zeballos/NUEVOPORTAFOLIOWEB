@@ -27,7 +27,7 @@ export function initAnalytics() {
   document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest("a") : null;
     if (!link) return;
-    if (link.href.startsWith("https://wa.me/")) trackEvent("whatsapp_click");
+    if (link.href.startsWith("https://wa.me/")) trackEvent("whatsapp_click", { button: link.dataset.track ?? link.getAttribute("aria-label") ?? link.textContent?.trim() ?? "" });
     else if (link.href.startsWith("mailto:")) trackEvent("email_click");
   }, { capture: true });
 }

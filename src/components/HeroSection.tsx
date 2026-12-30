@@ -11,7 +11,7 @@ import { SiteMenu } from "./SiteMenu";
 import { ContactIcons } from "./ContactIcons";
 import { CursorTag } from "./ui/cursor-tag";
 import { contact } from "../content/site";
-import { PROFILE_PATH } from "../lib/router";
+import { PROFILE_PATH, servicePath } from "../lib/router";
 import { hasFastWebGL, whenIdle, whenInteracted } from "../lib/idle";
 import "./HeroSection.css";
 
@@ -35,6 +35,7 @@ const takePrerenderElapsed = () => {
 
 gsap.registerPlugin(ScrollTrigger);
 
+const plansUrl = servicePath("paginas-web");
 const logoUrl = new URL("../public/Assets/ChatGPT Image Aug 11, 2026, 05_13_49 AM.png", import.meta.url).href;
 export function HeroSection() {
   const { transitionTo, navigateTo, isTransitioning } = usePageTransition();
@@ -74,6 +75,11 @@ export function HeroSection() {
   const openProfile = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     if (!isTransitioning) navigateTo(PROFILE_PATH);
+  };
+
+  const openPlans = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    if (!isTransitioning) navigateTo(plansUrl, { target: "#planes" });
   };
 
   useLayoutEffect(() => {
@@ -178,6 +184,19 @@ export function HeroSection() {
             <span className="zi-line"><span>¿Buscas una web</span></span>
             <span className="zi-line"><span className="is-accent">innovadora?</span></span>
           </p>
+          <div className="zi-offer">
+            <p>Webs para tu negocio desde <strong>S/390</strong></p>
+            <div className="zi-actions" data-wa-zone>
+              <a className="zh-btn zh-btn--solid" href={contact.whatsappWeb} target="_blank" rel="noreferrer" data-track="Portada: primera pantalla">
+                <span>Cotizar por WhatsApp</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
+              <a className="zh-btn" href={`${plansUrl}#planes`} onClick={openPlans}>
+                <span>Ver planes</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
         <div className="zi-cue" aria-hidden="true">
           <span className="zi-mouse"><i /></span>
@@ -197,8 +216,10 @@ export function HeroSection() {
           <p className="zh-eyebrow" data-copy>Zebware · Software a medida</p>
           <div className="zh-title" data-copy><HeroCylinderTitle /></div>
           <p className="zh-lead" data-copy>Diseñamos y desarrollamos software a medida para negocios en todo el Perú.</p>
-          <div className="zh-actions" data-copy>
-            <a ref={quoteRef} className="zh-btn zh-btn--solid" href={contact.whatsapp} target="_blank" rel="noreferrer">
+          {/* With reduced motion the first screen is skipped, so its offer goes here. */}
+          <p className="zh-still">Webs para tu negocio desde S/390. <a href={`${plansUrl}#planes`} onClick={openPlans}>Ver planes</a></p>
+          <div className="zh-actions" data-copy data-wa-zone>
+            <a ref={quoteRef} className="zh-btn zh-btn--solid" href={contact.whatsapp} target="_blank" rel="noreferrer" data-track="Portada: Cotizar gratis">
               <span>Cotizar gratis</span>
               <ArrowRight aria-hidden="true" />
             </a>

@@ -5,10 +5,10 @@
 ## Servicios y precios (en soles)
 
 - **Páginas web** (https://zebware.org/servicios/paginas-web): Express S/390 (3 días hábiles), Negocio S/690 (5 a 7 días hábiles) y Catálogo S/1,390 (10 días hábiles). Proyectos a medida se cotizan aparte.
-- **E-commerce** (https://zebware.org/servicios/e-commerce): Tienda desde S/2,500 (15 a 20 días hábiles); Tienda profesional S/ 3,800 – 5,500; Tienda a medida desde S/ 6,000. Pagos con Izipay, Mercado Pago, Culqi, Yape o Plin. Entrega desde 3 semanas.
-- **Apps móviles** (https://zebware.org/servicios/apps-moviles): app web (PWA) S/ 2,500 – 5,000; app MVP iOS y Android S/ 8,000 – 15,000; app de negocio S/ 15,000 – 35,000. Entrega desde 4 semanas.
+- **E-commerce** (https://zebware.org/servicios/e-commerce): Tienda desde S/2,500 (15 a 20 días hábiles); Tienda profesional S/3,800 – 5,500; Tienda a medida desde S/6,000. Pagos con Izipay, Mercado Pago, Culqi, Yape o Plin. Entrega desde 3 semanas.
+- **Apps móviles** (https://zebware.org/servicios/apps-moviles): app web (PWA) S/2,500 – 5,000; app MVP iOS y Android S/8,000 – 15,000; app de negocio S/15,000 – 35,000. Entrega desde 4 semanas.
 - **IA y automatizaciones** (https://zebware.org/servicios/ia-y-automatizaciones): asistentes de WhatsApp con IA, pago único: Informativo S/690; Comercial S/1,290; Reservas S/1,490; Pedidos S/2,490; Completo S/3,490. Entrega de 10 a 30 días hábiles. Mantenimiento opcional con 2 revisiones al mes: desde S/300 por 3 meses. Meta (WhatsApp), IA y servidor se pagan aparte, directo a cada proveedor.
-- **Invitaciones digitales** (https://zebware.org/servicios/invitaciones-digitales): esencial S/ 150 – 250; premium S/ 300 – 450; evento corporativo desde S/ 600. Entrega desde 3 días hábiles.
+- **Invitaciones digitales** (https://zebware.org/servicios/invitaciones-digitales): esencial S/150 – 250; premium S/300 – 450; evento corporativo desde S/600. Entrega desde 3 días hábiles.
 - **Software y sistemas web a medida** para empresas.
 
 ## Proyectos
@@ -33,7 +33,7 @@
 - GitHub: https://github.com/carlos-zeballos
 - Tiempo de respuesta: menos de 24 horas
 - Idiomas: español e inglés
-- Precios: desde S/ 150 en invitaciones y desde S/390 en páginas web.
+- Precios: desde S/150 en invitaciones y desde S/390 en páginas web.
 
 ## Preguntas frecuentes
 

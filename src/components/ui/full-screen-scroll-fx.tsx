@@ -65,7 +65,8 @@ export const FullScreenScrollFX = forwardRef<HTMLDivElement, Props>(function Ful
   const previousRef = useRef(index);
   const revealedRef = useRef(false);
   const waitingForBarsRef = useRef(false);
-  const motionOff = reduceMotion ?? false;
+  const [stillOnPhone] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 768px) and (prefers-reduced-motion: reduce)").matches);
+  const motionOff = reduceMotion ?? stillOnPhone;
   /** The stage is sticky, so native lazy loading would still fetch every background on page load. */
   const [near, setNear] = useState(false);
 
@@ -109,13 +110,13 @@ export const FullScreenScrollFX = forwardRef<HTMLDivElement, Props>(function Ful
         const opacity = 1 - fade;
         title.style.opacity = String(opacity);
         title.style.visibility = opacity > 0.001 ? "visible" : "hidden";
-        title.style.transform = `translate3d(0, ${-distance * 38}%, 0)`;
+        title.style.transform = motionOff ? "none" : `translate3d(0, ${-distance * 38}%, 0)`;
       });
       bgRefs.current.forEach((bg, i) => {
         const opacity = 1 - clamp((Math.abs(raw - i) - 0.2) / 0.6, 1);
         bg.style.opacity = String(opacity);
         bg.style.visibility = opacity > 0.001 ? "visible" : "hidden";
-        bg.style.transform = `scale(${1 + Math.min(1, Math.abs(raw - i)) * 0.05})`;
+        bg.style.transform = motionOff ? "none" : `scale(${1 + Math.min(1, Math.abs(raw - i)) * 0.05})`;
       });
       [leftTrackRef.current, rightTrackRef.current].forEach((track) => {
         if (track) track.style.transform = `translate3d(0, ${-raw * 3.4}rem, 0)`;
@@ -221,7 +222,7 @@ export const FullScreenScrollFX = forwardRef<HTMLDivElement, Props>(function Ful
   } as CSSProperties;
 
   return (
-    <div ref={(node) => { rootRef.current = node; if (typeof forwardedRef === "function") forwardedRef(node); else if (forwardedRef) (forwardedRef as MutableRefObject<HTMLDivElement | null>).current = node; }} className={`fx ${className ?? ""}`} style={{ ...vars, height: `calc(100svh + ${Math.max(1, sections.length - 1)} * 85svh)` }} role="region" aria-label={ariaLabel}>
+    <div ref={(node) => { rootRef.current = node; if (typeof forwardedRef === "function") forwardedRef(node); else if (forwardedRef) (forwardedRef as MutableRefObject<HTMLDivElement | null>).current = node; }} className={`fx ${className ?? ""}`} style={{ ...vars, height: `calc(100svh + ${Math.max(1, sections.length - 1)} * var(--fx-step, 85svh))` }} role="region" aria-label={ariaLabel}>
       <div ref={stageRef} className="fx-stage">
         <div className="fx-backgrounds" aria-hidden="true">
           {sections.map((section, sectionIndex) => <div ref={(node) => { if (node) bgRefs.current[sectionIndex] = node; }} className={`fx-bg ${sectionIndex === index ? "active" : ""}`} key={section.id ?? sectionIndex}>{section.renderBackground?.(sectionIndex === index, sectionIndex === previousRef.current)}{section.background && near && <img src={section.background} alt="" decoding="async" />}<div className="fx-bg-overlay" /></div>)}
