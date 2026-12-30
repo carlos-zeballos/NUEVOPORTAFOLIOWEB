@@ -35,6 +35,8 @@ export type Service = {
   /** Lowest plan price; derived from `plans`. */
   priceFrom: number;
   delivery: string;
+  /** Replaces the "en Perú" page title. */
+  metaTitle?: string;
   /** Replaces the description built from the plan names. */
   metaDescription?: string;
   /** Replaces "Cotizar este plan" on the plan cards. */
@@ -50,6 +52,9 @@ export type Service = {
   /** Costs that are quoted apart from the plans. */
   extras: string[];
   factors: { title: string; detail: string }[];
+  /** City targeted by local search, on top of the whole country. */
+  city?: string;
+  faqs?: { question: string; answer: string }[];
   examples: ServiceExample[];
 };
 
@@ -81,7 +86,10 @@ export const services: Service[] = [
     summary: "Sitios rápidos y memorables que convierten visitas en clientes.",
     cover: cover("navegador-vidrio"),
     delivery: "Desde 3 días hábiles",
-    about: "Creamos tu página web con tu logo, tus colores y tus productos o servicios, lista para recibir clientes por WhatsApp o formulario. ¿Necesitas un diseño único, reservas o un sistema? Lo cotizamos a medida.",
+    metaTitle: "Páginas web en Arequipa desde S/390 | Zebware",
+    metaDescription: "Creamos páginas web para negocios en Arequipa y todo el Perú desde S/390, precio final. Planes Express, Negocio y Catálogo. Cotiza por WhatsApp.",
+    city: "Arequipa",
+    about: "Creamos tu página web en Arequipa y todo el Perú, con tu logo, tus colores y tus productos o servicios, lista para recibir clientes por WhatsApp o formulario. ¿Necesitas un diseño único, reservas o un sistema? Lo cotizamos a medida.",
     includes: ["Inicio, Nosotros, Servicios y Contacto", "Adaptada a celular", "Tu logo y colores", "WhatsApp con mensaje listo", "Mapa y “Cómo llegar”", "Llamadas", "Redes sociales", "Formulario"],
     plans: [
       { name: "Express", min: 390, max: 390, summary: "3 días hábiles", features: ["1 sección de productos o servicios", "Hasta 6 productos o servicios con foto", "WhatsApp en cada uno", "1 ronda de cambios"] },
@@ -97,6 +105,13 @@ export const services: Service[] = [
       { title: "Contenido", detail: "Si necesitas redacción, fotografía o video, o si ya tienes todo listo." },
       { title: "Animaciones y 3D", detail: "Efectos de scroll, animaciones a medida o escenas 3D como las de este sitio." },
       { title: "Idiomas e integraciones", detail: "Cada idioma o sistema conectado (CRM, pagos, mapas) suma trabajo." },
+    ],
+    faqs: [
+      { question: "¿Cuánto cuesta una página web en Arequipa?", answer: "Express S/390, Negocio S/690 y Catálogo S/1,390. Es el precio final, no se suma IGV. Si necesitas algo distinto, te enviamos una cotización exacta y sin costo." },
+      { question: "¿En cuánto tiempo está lista?", answer: "Express en 3 días hábiles, Negocio de 5 a 7 y Catálogo en 10, contados desde el adelanto y la entrega de todo tu material." },
+      { question: "¿Qué debo entregar para empezar?", answer: "Tu logo si ya lo tienes, algunas referencias que te gusten y el material de tu negocio. Si te falta contenido, lo definimos juntos en la reunión inicial y te ayudamos a prepararlo." },
+      { question: "¿El precio incluye dominio y hosting?", answer: "No. Van aparte y a tu nombre, por tu seguridad. Te asesoramos para contratarlos al mejor precio." },
+      { question: "¿Cómo se paga?", answer: "50% al empezar y 50% antes de publicar, por Yape, Plin o transferencia bancaria." },
     ],
     examples: [examples.mirasol, examples.arteMichell, examples.ayd, examples.globalVertical, examples.alpacaFiesta],
   },

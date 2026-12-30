@@ -96,7 +96,9 @@ export function serviceSchema(service: Service, meta: PageMeta, image?: string) 
         url,
         ...(image ? { image } : {}),
         provider: { "@id": BUSINESS_ID },
-        areaServed: { "@type": "Country", name: "Perú" },
+        areaServed: service.city
+          ? [{ "@type": "City", name: service.city }, { "@type": "Country", name: "Perú" }]
+          : { "@type": "Country", name: "Perú" },
         availableChannel: { "@type": "ServiceChannel", serviceUrl: url, availableLanguage: ["es", "en"] },
         offers: {
           "@type": "AggregateOffer",

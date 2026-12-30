@@ -12,12 +12,13 @@ import { ContactSection } from "./components/sections/ContactSection";
 import { SiteFooter } from "./components/SiteFooter";
 import { AmbientParallax } from "./components/motion/AmbientParallax";
 import { findService } from "./content/services";
-import { HOME_PATH, PROFILE_PATH, serviceSlugOf, usePath } from "./lib/router";
+import { GUIDE_PRICE_PATH, HOME_PATH, PROFILE_PATH, serviceSlugOf, usePath } from "./lib/router";
 import { homePageSchema, jsonLd } from "./lib/seo";
 import { whenIdle } from "./lib/idle";
 
 const loadProfilePage = () => import("./pages/profile/ProfilePage");
 const loadServicePage = () => import("./pages/service/ServicePage");
+const PriceGuidePage = lazy(() => import("./pages/guide/PriceGuidePage").then((module) => ({ default: module.PriceGuidePage })));
 const ProfilePage = lazy(() => loadProfilePage().then((module) => ({ default: module.ProfilePage })));
 const ServicePage = lazy(() => loadServicePage().then((module) => ({ default: module.ServicePage })));
 
@@ -53,6 +54,7 @@ function Landing({ unknown = false }: { unknown?: boolean }) {
 
 function Page({ path }: { path: string }) {
   if (path === PROFILE_PATH) return <ProfilePage />;
+  if (path === GUIDE_PRICE_PATH) return <><PriceGuidePage /><FloatingWhatsApp topic="Páginas web" showAfter={0.6} /></>;
   const slug = serviceSlugOf(path);
   const service = slug ? findService(slug) : undefined;
   if (service) return <><ServicePage key={service.slug} service={service} /><FloatingWhatsApp topic={service.title} showAfter={0.6} /></>;

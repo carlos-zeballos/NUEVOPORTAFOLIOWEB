@@ -4,40 +4,44 @@
 
 ## Servicios y precios (en soles)
 
-- **Páginas web** (https://zebware.org/servicios/paginas-web): Express S/390 (3 días hábiles), Negocio S/690 (5 a 7 días hábiles) y Catálogo S/1,390 (10 días hábiles). Proyectos a medida se cotizan aparte.
-- **E-commerce** (https://zebware.org/servicios/e-commerce): Tienda desde S/2,500 (15 a 20 días hábiles); Tienda profesional S/3,800 – 5,500; Tienda a medida desde S/6,000. Pagos con Izipay, Mercado Pago, Culqi, Yape o Plin. Entrega desde 3 semanas.
-- **Apps móviles** (https://zebware.org/servicios/apps-moviles): app web (PWA) S/2,500 – 5,000; app MVP iOS y Android S/8,000 – 15,000; app de negocio S/15,000 – 35,000. Entrega desde 4 semanas.
-- **IA y automatizaciones** (https://zebware.org/servicios/ia-y-automatizaciones): asistentes de WhatsApp con IA, pago único: Informativo S/690; Comercial S/1,290; Reservas S/1,490; Pedidos S/2,490; Completo S/3,490. Entrega de 10 a 30 días hábiles. Mantenimiento opcional con 2 revisiones al mes: desde S/300 por 3 meses. Meta (WhatsApp), IA y servidor se pagan aparte, directo a cada proveedor.
-- **Invitaciones digitales** (https://zebware.org/servicios/invitaciones-digitales): esencial S/150 – 250; premium S/300 – 450; evento corporativo desde S/600. Entrega desde 3 días hábiles.
+- [Páginas web](https://zebware.org/servicios/paginas-web): Express S/390 (3 días hábiles), Negocio S/690 (5 a 7 días hábiles) y Catálogo S/1,390 (10 días hábiles). Proyectos a medida se cotizan aparte.
+- [E-commerce](https://zebware.org/servicios/e-commerce): Tienda desde S/2,500 (15 a 20 días hábiles); Tienda profesional S/3,800 – 5,500; Tienda a medida desde S/6,000. Pagos con Izipay, Mercado Pago, Culqi, Yape o Plin.
+- [Apps móviles](https://zebware.org/servicios/apps-moviles): app web (PWA) S/2,500 – 5,000; app MVP iOS y Android S/8,000 – 15,000; app de negocio S/15,000 – 35,000. Entrega desde 4 semanas.
+- [IA y automatizaciones](https://zebware.org/servicios/ia-y-automatizaciones): asistentes de WhatsApp con IA, pago único: Informativo S/690; Comercial S/1,290; Reservas S/1,490; Pedidos S/2,490; Completo S/3,490. Entrega de 10 a 30 días hábiles. Mantenimiento opcional con 2 revisiones al mes: desde S/300 por 3 meses. Meta (WhatsApp), IA y servidor se pagan aparte, directo a cada proveedor.
+- [Invitaciones digitales](https://zebware.org/servicios/invitaciones-digitales): esencial S/150 – 250; premium S/300 – 450; evento corporativo desde S/600. Entrega desde 3 días hábiles.
 - **Software y sistemas web a medida** para empresas.
+
+## Guías
+
+- [¿Cuánto cuesta una página web en Arequipa?](https://zebware.org/guias/cuanto-cuesta-pagina-web-arequipa): precios por plan, ejemplos con números, qué se paga aparte y qué preguntar antes de contratar.
 
 ## Proyectos
 
-- Mirasol (Grupo Michell): https://mirasol.com.pe/intro
+- [Mirasol (Grupo Michell)](https://mirasol.com.pe/intro)
 - MFH Knits (Grupo Michell): sistema B2B
-- A&D Grupo, web corporativa: https://aydgrupo.com/
-- Global Vertical, web corporativa: https://gvertical.com/
-- Kuro Sushi, web de restaurante: https://kurosushifusion.com/
-- Kuro Nakama, app de fidelización: https://kuronakama.com/
-- Alpaca Fiesta, landing de evento nacional: https://alpacafiestaperu.com/
-- Boda Stephany & Julio, invitación digital: https://boda-stephany-julio.vercel.app/
+- [A&D Grupo, web corporativa](https://aydgrupo.com/)
+- [Global Vertical, web corporativa](https://gvertical.com/)
+- [Kuro Sushi, web de restaurante](https://kurosushifusion.com/)
+- [Kuro Nakama, app de fidelización](https://kuronakama.com/)
+- [Alpaca Fiesta, landing de evento nacional](https://alpacafiestaperu.com/)
+- [Boda Stephany & Julio, invitación digital](https://boda-stephany-julio.vercel.app/)
 
 ## Datos de contacto
 
-- Sitio web: https://zebware.org/
+- [Sitio web](https://zebware.org/)
 - Ubicación: Arequipa, Perú (atiende a todo el Perú y clientes internacionales de forma remota)
 - Teléfono / WhatsApp: +51 946 691 999
 - Correo: carlos.fernando.zeballos@gmail.com
-- Instagram: https://instagram.com/zebware.pe
-- LinkedIn: https://www.linkedin.com/in/carlos-zeballos-28500a202/
-- GitHub: https://github.com/carlos-zeballos
+- [Instagram](https://instagram.com/zebware.pe)
+- [LinkedIn](https://www.linkedin.com/in/carlos-zeballos-28500a202/)
+- [GitHub](https://github.com/carlos-zeballos)
 - Tiempo de respuesta: menos de 24 horas
 - Idiomas: español e inglés
 - Precios: desde S/150 en invitaciones y desde S/390 en páginas web.
 
 ## Preguntas frecuentes
 
-- **¿Cuánto cuesta una página web en Perú?** Express S/390, Negocio S/690 y Catálogo S/1,390. Tiendas online desde S/2,500. Los proyectos a medida se cotizan aparte. La cotización es gratuita y se envía en menos de 24 horas.
+- **¿Cuánto cuesta una página web en Arequipa y en todo el Perú?** Express S/390, Negocio S/690 y Catálogo S/1,390. Tiendas online desde S/2,500. Los proyectos a medida se cotizan aparte. La cotización es gratuita y se envía en menos de 24 horas.
 - **¿Cuánto tarda en estar lista una web?** Desde 3 días hábiles, contados desde el adelanto y la entrega de todo tu material.
 - **¿Qué servicios ofrece Zebware?** Páginas web, tiendas online (e-commerce), apps móviles iOS y Android, inteligencia artificial y automatizaciones (chatbots, agentes), software a medida e invitaciones digitales.
 - **¿Trabajan con clientes fuera de Arequipa o del Perú?** Sí. Atiende a empresas de Lima, Arequipa, Cusco, Trujillo y todo el Perú, además del extranjero de forma remota, con videollamadas y comunicación por WhatsApp o correo.

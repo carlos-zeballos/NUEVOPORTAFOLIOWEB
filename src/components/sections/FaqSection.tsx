@@ -1,23 +1,34 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Plus } from "lucide-react";
 import { contact, faqs } from "../../content/site";
+import { jsonLd } from "../../lib/seo";
 import { Word, revealWords, scrambleText, wordsHidden } from "../motion/title-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const faqSchema = JSON.stringify({
+type Faq = { question: string; answer: string };
+
+const faqSchema = (items: Faq[]) => jsonLd({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqs.map(({ question, answer }) => ({
+  mainEntity: items.map(({ question, answer }) => ({
     "@type": "Question",
     name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
 });
 
-export function FaqSection() {
+type FaqSectionProps = { items?: Faq[]; eyebrow?: string; intro?: string; whatsapp?: string; children?: ReactNode };
+
+export function FaqSection({
+  items: questions = faqs,
+  eyebrow: eyebrowText = "04 — Dudas",
+  intro: introText = "Todo lo que necesitas saber antes de crear tu página web, app o automatización con Zebware.",
+  whatsapp = contact.whatsapp,
+  children,
+}: FaqSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
 
@@ -53,24 +64,25 @@ export function FaqSection() {
 
   return (
     <section ref={sectionRef} id="preguntas" className="relative z-10 overflow-hidden border-t border-white/10 bg-[#030504] px-5 py-24 text-white sm:px-10 lg:px-8 lg:py-32">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema(questions) }} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_40%_at_10%_20%,rgba(3,234,0,0.09),transparent_70%)]" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 opacity-[.05] [background-image:linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:8.333vw_100%]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[116rem] gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-[clamp(3rem,6vw,8rem)]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.22em] text-primary"><span data-faq-line className="line-pulse h-px w-10 origin-left bg-primary" /><span data-faq-eyebrow data-scramble="04 — Dudas">04 — Dudas</span></p>
+          <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.22em] text-primary"><span data-faq-line className="line-pulse h-px w-10 origin-left bg-primary" /><span data-faq-eyebrow data-scramble={eyebrowText}>{eyebrowText}</span></p>
           <h2 className="text-[clamp(2.6rem,5vw,5.6rem)] font-black uppercase leading-[.86] tracking-[-.065em]">
             <span className="block"><Word>Preguntas</Word></span>{" "}
             <span className="block"><Word accent className="text-shine">frecuentes.</Word></span>
           </h2>
-          <p data-faq-reveal className="mt-8 max-w-md text-[clamp(1rem,1.1vw,1.15rem)] font-light leading-relaxed text-white/55">Todo lo que necesitas saber antes de crear tu página web, app o automatización con Zebware.</p>
-          <a data-faq-reveal href={contact.whatsapp} target="_blank" rel="noreferrer" className="group mt-9 inline-flex items-center gap-4 border border-primary/50 px-5 py-4 text-sm font-semibold uppercase tracking-[.08em] text-primary transition-[background-color,color] duration-300 hover:bg-primary hover:text-black">
+          <p data-faq-reveal className="mt-8 max-w-md text-[clamp(1rem,1.1vw,1.15rem)] font-light leading-relaxed text-white/55">{introText}</p>
+          <a data-faq-reveal href={whatsapp} target="_blank" rel="noreferrer" className="group mt-9 inline-flex items-center gap-4 border border-primary/50 px-5 py-4 text-sm font-semibold uppercase tracking-[.08em] text-primary transition-[background-color,color] duration-300 hover:bg-primary hover:text-black">
             ¿Otra duda? Escríbenos <span className="text-xl font-light transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">→</span>
           </a>
+          {children}
         </div>
 
         <div className="border-b border-white/15">
-          {faqs.map(({ question, answer }, index) => {
+          {questions.map(({ question, answer }, index) => {
             const isOpen = open === index;
             const id = `faq-${index}`;
             return (

@@ -70,6 +70,7 @@ try {
   const { default: App } = await server.ssrLoadModule("/src/App.tsx");
   const { setServerPath, servicePath, HOME_PATH, PROFILE_PATH } = await server.ssrLoadModule("/src/lib/router.ts");
   const { profileMeta } = await server.ssrLoadModule("/src/pages/profile/ProfilePage.tsx");
+  const { priceGuideMeta } = await server.ssrLoadModule("/src/content/guides.ts");
   const { serviceMeta } = await server.ssrLoadModule("/src/pages/service/ServicePage.tsx");
   const { services } = await server.ssrLoadModule("/src/content/services.ts");
   const { profileImages } = await server.ssrLoadModule("/src/content/profile.ts");
@@ -87,6 +88,7 @@ try {
       changefreq: "monthly",
       image: service.examples[0]?.image,
     })),
+    { path: priceGuideMeta.path, file: `${priceGuideMeta.path.slice(1)}/index.html`, meta: priceGuideMeta, priority: "0.8", changefreq: "monthly", image: priceGuideMeta.image },
   ];
   const absoluteAsset = (image) => {
     if (!image) return "";

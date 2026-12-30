@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 export const HOME_PATH = "/";
 export const PROFILE_PATH = "/perfil";
 export const SERVICES_PATH = "/servicios";
+export const GUIDE_PRICE_PATH = "/guias/cuanto-cuesta-pagina-web-arequipa";
 
 export const servicePath = (slug: string) => `${SERVICES_PATH}/${slug}`;
 

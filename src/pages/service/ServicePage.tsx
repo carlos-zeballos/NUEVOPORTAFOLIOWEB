@@ -4,9 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
 import { WhatsAppIcon } from "../../components/ui/whatsapp-icon";
 import { usePageTransition } from "../../hooks/usePageTransition";
-import { HOME_PATH, PROFILE_PATH, servicePath } from "../../lib/router";
+import { GUIDE_PRICE_PATH, HOME_PATH, PROFILE_PATH, servicePath } from "../../lib/router";
 import { BrandLogo } from "../../components/ui/brand-logo";
 import { CaseDevice } from "../../components/ui/case-device";
+import { FaqSection } from "../../components/sections/FaqSection";
 import { ContactIcons } from "../../components/ContactIcons";
 import { HoneypotField } from "../../components/HoneypotField";
 import { HONEYPOT_FIELD, sendLead } from "../../lib/lead";
@@ -43,11 +44,11 @@ export function serviceMeta(service: Service): PageMeta {
   const price = formatPrice(service.priceFrom);
   const detailed = `${service.title} en Perú desde ${price}: ${listOf(service.plans.map((plan) => plan.name.charAt(0).toLowerCase() + plan.name.slice(1)))}. Cotiza por WhatsApp.`;
   return {
-    title: `${service.title} en Perú desde ${price} | Zebware`,
+    title: service.metaTitle ?? `${service.title} en Perú desde ${price} | Zebware`,
     description: service.metaDescription ?? (detailed.length <= 160 ? detailed : `${service.title} en Perú desde ${price}. ${service.summary}`),
     path: servicePath(service.slug),
     image: `${SITE_URL}/og/${service.slug}.jpg`,
-    imageAlt: `${service.title} ${service.accent} en Perú, desde ${price} — Zebware`,
+    imageAlt: `${service.title} ${service.accent} en ${service.city ?? "Perú"}, desde ${price} — Zebware`,
   };
 }
 
@@ -418,6 +419,19 @@ export function ServicePage({ service }: { service: Service }) {
             <WhatsAppForm service={service} plan={plan} onPlanChange={setPlan} />
           </aside>
         </section>
+
+        {service.faqs && (
+          <FaqSection
+            items={service.faqs}
+            eyebrow="Dudas"
+            intro="Lo que más nos preguntan antes de crear su página web."
+            whatsapp={contact.whatsappWeb}
+          >
+            {service.slug === "paginas-web" && (
+              <p data-faq-reveal className="mt-7"><a className="text-[15px] text-white/75 underline decoration-primary underline-offset-4 transition-colors hover:text-primary" href={GUIDE_PRICE_PATH} onClick={(event) => { event.preventDefault(); if (!isTransitioning) navigateTo(GUIDE_PRICE_PATH); }}>Guía: ¿cuánto cuesta una página web en Arequipa?</a></p>
+            )}
+          </FaqSection>
+        )}
 
         <section className="sv-more" aria-labelledby="sv-more-title">
           <h2 id="sv-more-title" className="sv-kicker"><span />Otros servicios</h2>
