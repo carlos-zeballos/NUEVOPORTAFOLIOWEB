@@ -85,6 +85,7 @@ $lead = [
     'Mensaje' => field('message', 3000, true),
 ];
 $page = field('page', 200);
+$source = field('source', 150);
 
 if ($lead['Nombre'] === '') reply(422, false);
 
@@ -99,6 +100,7 @@ foreach ($lead as $label => $value) {
 $lines[] = '';
 $lines[] = '---';
 $lines[] = 'Página: https://zebware.org' . ($page !== '' && $page[0] === '/' ? $page : '/');
+if ($source !== '') $lines[] = 'Origen: ' . $source;
 $lines[] = 'Fecha: ' . gmdate('Y-m-d H:i') . ' UTC';
 
 $subject = 'Nueva solicitud web: ' . ($lead['Servicio'] !== '' ? $lead['Servicio'] : 'Contacto') . ' — ' . $lead['Nombre'];

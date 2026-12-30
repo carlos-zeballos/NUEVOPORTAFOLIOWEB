@@ -7,6 +7,7 @@ import { contact } from "../../content/site";
 import { formatPrice, services } from "../../content/services";
 import { HONEYPOT_FIELD, sendLead } from "../../lib/lead";
 import { trackEvent } from "../../lib/analytics";
+import { withSource } from "../../lib/source";
 import { HoneypotField } from "../HoneypotField";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +33,7 @@ function ContactForm() {
       `Servicio: ${fields.service}`,
       `Proyecto: ${fields.message}`,
     ].join("\n");
-    window.open(`https://wa.me/51946691999?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    window.open(`https://wa.me/51946691999?text=${encodeURIComponent(withSource(message))}`, "_blank", "noopener");
     void sendLead(fields, startedAt.current, value(HONEYPOT_FIELD));
     trackEvent("whatsapp_click", { button: "Formulario de contacto" });
     trackEvent("generate_lead", { service: fields.service });
@@ -98,7 +99,7 @@ export function ContactSection() {
               <p className="mt-7 max-w-md text-[clamp(1rem,1.1vw,1.15rem)] font-light leading-relaxed text-white/55">Cuéntanos qué quieres construir y te respondemos con una propuesta clara en menos de 24 horas.</p>
             </div>
             <div data-contact-reveal className="flex flex-col gap-3 sm:flex-row">
-              <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="group flex flex-1 items-center justify-between gap-6 border border-primary/50 px-6 py-5 text-sm font-semibold uppercase tracking-[.02em] text-primary transition-[background-color,color,transform] duration-300 hover:-translate-y-1 hover:bg-primary hover:text-black">
+              <a href={contact.whatsapp} target="_blank" rel="noreferrer" data-track="Contacto: WhatsApp" className="group flex flex-1 items-center justify-between gap-6 border border-primary/50 px-6 py-5 text-sm font-semibold uppercase tracking-[.02em] text-primary transition-[background-color,color,transform] duration-300 hover:-translate-y-1 hover:bg-primary hover:text-black">
                 <span className="flex items-center gap-3"><WhatsAppIcon className="h-5 w-5" aria-hidden="true" />WhatsApp</span>
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>

@@ -13,6 +13,7 @@ import { HoneypotField } from "../../components/HoneypotField";
 import { HONEYPOT_FIELD, sendLead } from "../../lib/lead";
 import { scrollToTarget } from "../../components/scroll/scrollToTarget";
 import { trackEvent } from "../../lib/analytics";
+import { withSource } from "../../lib/source";
 import { contact } from "../../content/site";
 import { formatPlanPrice, formatPrice, services, webPlanComparisonGroups, webPlanComparisonNotes, type Service } from "../../content/services";
 import { jsonLd, serviceSchema, SITE_URL, usePageMeta, type PageMeta } from "../../lib/seo";
@@ -113,7 +114,7 @@ function WhatsAppForm({ service, plan, onPlanChange }: { service: Service; plan:
       timing && `• Plazo: ${timing}`,
       details && `• Lo que necesito: ${details}`,
     ].filter(Boolean);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withSource(lines.join("\n")))}`, "_blank", "noopener");
     void sendLead({
       name: name.trim(),
       contact: phone.trim(),

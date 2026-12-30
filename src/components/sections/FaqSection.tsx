@@ -75,7 +75,7 @@ export function FaqSection({
             <span className="block"><Word accent className="text-shine">frecuentes.</Word></span>
           </h2>
           <p data-faq-reveal className="mt-8 max-w-md text-[clamp(1rem,1.1vw,1.15rem)] font-light leading-relaxed text-white/55">{introText}</p>
-          <a data-faq-reveal href={whatsapp} target="_blank" rel="noreferrer" className="group mt-9 inline-flex items-center gap-4 border border-primary/50 px-5 py-4 text-sm font-semibold uppercase tracking-[.08em] text-primary transition-[background-color,color] duration-300 hover:bg-primary hover:text-black">
+          <a data-faq-reveal data-track="Preguntas frecuentes" href={whatsapp} target="_blank" rel="noreferrer" className="group mt-9 inline-flex items-center gap-4 border border-primary/50 px-5 py-4 text-sm font-semibold uppercase tracking-[.08em] text-primary transition-[background-color,color] duration-300 hover:bg-primary hover:text-black">
             ¿Otra duda? Escríbenos <span className="text-xl font-light transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">→</span>
           </a>
           {children}

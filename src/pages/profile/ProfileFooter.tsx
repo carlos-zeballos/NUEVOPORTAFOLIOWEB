@@ -50,7 +50,7 @@ export function ProfileFooter() {
             <a href={`mailto:${contact.email}`} aria-label="Enviar un correo" title="Correo" className="grid h-12 w-12 place-items-center border border-white/15 text-white/80 transition-colors hover:border-[#03ea00] hover:text-[#03ea00]">
               <Mail className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
             </a>
-            <a href={profileWhatsapp} target="_blank" rel="noreferrer" className="group inline-flex h-12 items-center justify-center gap-3 border border-white/15 px-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:border-[#03ea00] hover:bg-[#03ea00] hover:text-black">
+            <a data-track="Perfil: pie de página" href={profileWhatsapp} target="_blank" rel="noreferrer" className="group inline-flex h-12 items-center justify-center gap-3 border border-white/15 px-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:border-[#03ea00] hover:bg-[#03ea00] hover:text-black">
               <WhatsAppIcon className="h-4 w-4 text-[#03ea00] transition-colors group-hover:text-black" aria-hidden="true" />
               Iniciar conversación <ArrowRight className="h-4 w-4 text-[#03ea00] transition-[transform,color] group-hover:translate-x-1 group-hover:text-black" strokeWidth={1.8} aria-hidden="true" />
             </a>

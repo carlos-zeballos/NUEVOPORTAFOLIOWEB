@@ -100,7 +100,7 @@ export function PriceGuidePage() {
 
           <div className="gd-cta" data-wa-zone>
             <p>Cuéntanos qué vendes y te decimos qué plan te conviene.</p>
-            <a className="zc-button sv-button-solid" href={contact.whatsappWeb} target="_blank" rel="noreferrer">Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
+            <a className="zc-button sv-button-solid" href={contact.whatsappWeb} target="_blank" rel="noreferrer" data-track="Guía de precios: Cotizar">Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </main>

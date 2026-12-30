@@ -1,3 +1,5 @@
+import { tagWhatsAppLink } from "./source";
+
 /** Google Analytics 4 ID ("G-…"). Set VITE_GA_ID in `.env`; while empty nothing is loaded or sent. */
 const GA_ID: string = import.meta.env.VITE_GA_ID ?? "";
 
@@ -8,7 +10,7 @@ export function trackEvent(name: string, params: Record<string, string> = {}) {
   gtag?.("event", name, { page_path: window.location.pathname, ...params });
 }
 
-export function initAnalytics() {
+function loadGoogleAnalytics() {
   if (!GA_ID || gtag) return;
   const scope = window as unknown as { dataLayer?: unknown[] };
   const dataLayer = (scope.dataLayer ??= []);
@@ -23,11 +25,16 @@ export function initAnalytics() {
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.append(script);
+}
 
+export function initAnalytics() {
+  loadGoogleAnalytics();
   document.addEventListener("click", (event) => {
     const link = event.target instanceof Element ? event.target.closest("a") : null;
     if (!link) return;
-    if (link.href.startsWith("https://wa.me/")) trackEvent("whatsapp_click", { button: link.dataset.track ?? link.getAttribute("aria-label") ?? link.textContent?.trim() ?? "" });
-    else if (link.href.startsWith("mailto:")) trackEvent("email_click");
+    if (link.href.startsWith("https://wa.me/")) {
+      tagWhatsAppLink(link);
+      trackEvent("whatsapp_click", { button: link.dataset.track ?? link.getAttribute("aria-label") ?? link.textContent?.trim() ?? "" });
+    } else if (link.href.startsWith("mailto:")) trackEvent("email_click");
   }, { capture: true });
 }

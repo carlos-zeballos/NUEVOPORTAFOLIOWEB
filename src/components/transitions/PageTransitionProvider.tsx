@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageTransitionContext } from "../../hooks/usePageTransition";
+import { initialTarget } from "../../lib/initialTarget";
 import { commitRoute, hasPendingRoute } from "../../lib/router";
 import { PageTransitionOverlay } from "./PageTransitionOverlay";
 import { scrollController, scrollToTarget } from "../scroll/scrollToTarget";
@@ -24,6 +25,44 @@ function jumpWhenReady(target: string, path = window.location.pathname, giveUpAt
     if (document.querySelector(target)) ScrollTrigger.refresh();
     jumpWhenReady(target, path, giveUpAt);
   });
+}
+
+const USER_SCROLL_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+
+/** Goes to the section in the link that opened the site, and stays there while fonts and images
+ *  settle the layout. The first gesture of the visitor ends it. */
+function holdInitialTarget(target: string) {
+  const { pathname } = window.location;
+  let active = true;
+  const stop = () => {
+    active = false;
+    window.removeEventListener("load", settle);
+    USER_SCROLL_EVENTS.forEach((name) => window.removeEventListener(name, stop));
+  };
+  const jump = () => {
+    if (!active) return;
+    if (window.location.pathname !== pathname) return stop();
+    ScrollTrigger.refresh();
+    jumpToTarget(target);
+  };
+  // After SmoothScroll's own refresh, which runs 180 ms after mounting.
+  const settle = () => {
+    jump();
+    window.setTimeout(() => { jump(); stop(); }, 400);
+  };
+  const giveUpAt = performance.now() + 15000;
+  const waitForSection = () => {
+    if (!active) return;
+    if (window.location.pathname !== pathname || performance.now() > giveUpAt) return stop();
+    if (!document.querySelector(target)) { requestAnimationFrame(waitForSection); return; }
+    jump();
+    void document.fonts?.ready.then(jump);
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle);
+  };
+  USER_SCROLL_EVENTS.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+  waitForSection();
+  return stop;
 }
 
 type NavigateOptions = { target?: string; fromHistory?: boolean; restoreY?: number };
@@ -155,6 +194,11 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [navigateTo]);
+
+  useEffect(() => {
+    const target = initialTarget();
+    return target ? holdInitialTarget(target) : undefined;
+  }, []);
 
   useEffect(() => () => {
     timelineRef.current?.kill();

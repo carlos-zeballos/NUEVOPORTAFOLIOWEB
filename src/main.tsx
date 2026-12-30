@@ -4,15 +4,19 @@ import App from "./App";
 import "./fonts.css";
 import "./index.css";
 import { initAnalytics } from "./lib/analytics";
+import { captureInitialTarget } from "./lib/initialTarget";
+import { initSource } from "./lib/source";
 
+initSource();
 initAnalytics();
 
+const openedAtSection = captureInitialTarget() !== null;
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (window.location.hash) history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
 const resetInitialScroll = () => window.scrollTo({ top: 0, left: 0, behavior: "auto" });
 resetInitialScroll();
 requestAnimationFrame(resetInitialScroll);
-window.addEventListener("load", resetInitialScroll, { once: true });
+if (!openedAtSection) window.addEventListener("load", resetInitialScroll, { once: true });
 
 const mount = () => ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode><App /></React.StrictMode>,
