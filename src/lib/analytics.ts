@@ -1,7 +1,8 @@
 import { tagWhatsAppLink } from "./source";
 
-/** Google Analytics 4 ID ("G-…"). Set VITE_GA_ID in `.env`; while empty nothing is loaded or sent. */
-const GA_ID: string = import.meta.env.VITE_GA_ID ?? "";
+/** Google Analytics 4 ID of the "zebware.org" property. It is public: every visitor's browser gets it.
+ *  VITE_GA_ID replaces it, and with an empty value nothing is loaded or sent. Off while developing. */
+const GA_ID: string = import.meta.env.VITE_GA_ID ?? (import.meta.env.PROD ? "G-9ZBXWYJHFP" : "");
 
 type Gtag = (...args: unknown[]) => void;
 let gtag: Gtag | null = null;
