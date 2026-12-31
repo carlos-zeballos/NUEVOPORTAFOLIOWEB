@@ -56,7 +56,7 @@ function Landing({ unknown = false }: { unknown?: boolean }) {
 function Page({ path }: { path: string }) {
   if (path === PROFILE_PATH) return <ProfilePage />;
   const guide = findGuide(path);
-  if (guide) return <><GuidePage key={path} guide={guide} /><FloatingWhatsApp topic="Páginas web" showAfter={0.6} /></>;
+  if (guide) return <><GuidePage key={path} guide={guide} /><FloatingWhatsApp topic={guide.service.title} showAfter={0.6} /></>;
   const slug = serviceSlugOf(path);
   const service = slug ? findService(slug) : undefined;
   if (service) return <><ServicePage key={service.slug} service={service} /><FloatingWhatsApp topic={service.title} showAfter={0.6} /></>;
