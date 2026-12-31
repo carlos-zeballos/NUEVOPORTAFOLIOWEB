@@ -225,3 +225,6 @@
 
 /* Links from the home land here: clear the fixed header. */
 #planes,#ejemplos{scroll-margin-top:100px}
+
+.sv-guide-link{margin:22px 0 0;font-size:15px}
+.sv-guide-link a{color:#f2f5f2;text-decoration-color:#03ea00;text-underline-offset:4px}

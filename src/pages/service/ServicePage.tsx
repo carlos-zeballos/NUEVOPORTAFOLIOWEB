@@ -195,6 +195,8 @@ export function ServicePage({ service }: { service: Service }) {
   const others = services.filter((item) => item !== service);
   const comparison = comparisonFor(service);
   const isAssistants = service.slug === "ia-y-automatizaciones";
+  const webGuides = guides.filter((guide) => guide.service.slug === "paginas-web");
+  const ownGuide = isAssistants ? guides.find((guide) => guide.service === service) : undefined;
   const lead = service.examples[0];
   const schema = jsonLd(serviceSchema(service, meta, lead && new URL(lead.image, SITE_URL).href));
   const marquee = `${service.title.toUpperCase()} ${service.accent.toUpperCase()} · DESDE ${formatPrice(service.priceFrom)} · ZEBWARE · `;
@@ -358,6 +360,7 @@ export function ServicePage({ service }: { service: Service }) {
             </section>
           )}
           {isAssistants && <AssistantCosts />}
+          {ownGuide && <p className="sv-guide-link" data-sv-reveal><a href={ownGuide.meta.path} onClick={(event) => { event.preventDefault(); if (!isTransitioning) navigateTo(ownGuide.meta.path); }}>Guía: {ownGuide.label}</a></p>}
           <div className="sv-extras" data-sv-reveal>
             <strong>Costos aparte</strong>
             <ul>{service.extras.map((extra) => <li key={extra}>{extra}</li>)}</ul>
@@ -431,7 +434,7 @@ export function ServicePage({ service }: { service: Service }) {
           >
             {service.slug === "paginas-web" && (
               <ul data-faq-reveal className="mt-7 grid max-w-md gap-3" aria-label="Guías">
-                {guides.map(({ label, meta: { path } }) => (
+                {webGuides.map(({ label, meta: { path } }) => (
                   <li key={path}><a className="text-[15px] text-white/75 underline decoration-primary underline-offset-4 transition-colors hover:text-primary" href={path} onClick={(event) => { event.preventDefault(); if (!isTransitioning) navigateTo(path); }}>{label}</a></li>
                 ))}
               </ul>

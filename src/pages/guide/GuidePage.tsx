@@ -11,9 +11,7 @@ import "../../components/sections/cases-section.css";
 import "../service/service.css";
 import "./guide.css";
 
-const webPath = servicePath("paginas-web");
-
-const guideSchema = ({ title, accent, label, published, meta }: Guide, url: string) => jsonLd({
+const guideSchema = ({ service, title, accent, label, published, meta }: Guide, url: string) => jsonLd({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -34,7 +32,7 @@ const guideSchema = ({ title, accent, label, published, meta }: Guide, url: stri
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Páginas web", item: absoluteUrl(webPath) },
+        { "@type": "ListItem", position: 2, name: service.title, item: absoluteUrl(servicePath(service.slug)) },
         { "@type": "ListItem", position: 3, name: label, item: url },
       ],
     },
@@ -44,6 +42,7 @@ const guideSchema = ({ title, accent, label, published, meta }: Guide, url: stri
 export function GuidePage({ guide }: { guide: Guide }) {
   const others = guides.filter((item) => item !== guide);
   const { navigateTo, isTransitioning } = usePageTransition();
+  const servicePage = servicePath(guide.service.slug);
   usePageMeta(guide.meta);
 
   const link = (path: string, target?: string) => ({
@@ -59,7 +58,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: guideSchema(guide, absoluteUrl(guide.meta.path)) }} />
       <header className="sv-nav is-solid">
         <a {...link(HOME_PATH)} className="sv-nav-logo" aria-label="Zebware, inicio"><BrandLogo className="h-[26px] sm:h-[30px]" /></a>
-        <a {...link(webPath)} className="sv-nav-back"><ArrowLeft aria-hidden="true" />Páginas web</a>
+        <a {...link(servicePage)} className="sv-nav-back"><ArrowLeft aria-hidden="true" />{guide.service.title}</a>
       </header>
       <main>
         <article className="gd">
@@ -84,11 +83,23 @@ export function GuidePage({ guide }: { guide: Guide }) {
                       </li>
                     ))}
                   </ul>
-                  <p><a className="zc-button" {...link(webPath, "#planes")}>Ver todo lo que incluye <span aria-hidden="true">→</span></a></p>
+                  <p><a className="zc-button" {...link(servicePage, "#planes")}>Ver todo lo que incluye <span aria-hidden="true">→</span></a></p>
                 </>
               )}
               {section.list && <dl className="gd-list">{section.list.map((item) => <div key={item.title}><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}</dl>}
               {section.bullets && <ul className="gd-bullets">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+              {section.table && (
+                <>
+                  <table className="gd-table">
+                    <caption className="sr-only">{section.table.caption}</caption>
+                    <thead><tr>{section.table.head.map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead>
+                    <tbody>
+                      {section.table.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}
+                    </tbody>
+                  </table>
+                  {section.table.note && <p className="gd-note">{section.table.note}</p>}
+                </>
+              )}
               {section.figure && (
                 <figure className="gd-figure">
                   <img src={section.figure.image} alt={section.figure.alt} loading="lazy" decoding="async" />
@@ -100,7 +111,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
 
           <div className="gd-cta" data-wa-zone>
             <p>{guide.cta}</p>
-            <a className="zc-button sv-button-solid" href={contact.whatsappWeb} target="_blank" rel="noreferrer" data-track={`${guide.kicker}: Cotizar`}>Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
+            <a className="zc-button sv-button-solid" href={guide.whatsapp} target="_blank" rel="noreferrer" data-track={`${guide.kicker}: Cotizar`}>Cotizar por WhatsApp <span aria-hidden="true">→</span></a>
           </div>
           {others.length > 0 && (
             <nav aria-labelledby="gd-more">

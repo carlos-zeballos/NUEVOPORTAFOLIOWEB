@@ -1,8 +1,11 @@
-import { findService, formatPlanPrice, formatPrice } from "./services";
+import { assistantMaintenance, providerCosts } from "./assistants";
+import { contact } from "./site";
+import { findService, formatPlanPrice, formatPrice, type Service } from "./services";
 import { SITE_URL, type PageMeta } from "../lib/seo";
 
 const web = findService("paginas-web")!;
 const store = findService("e-commerce")!;
+const assistants = findService("ia-y-automatizaciones")!;
 const [express, business, catalog] = web.plans;
 const storePlan = store.plans[0];
 
@@ -14,10 +17,14 @@ export type GuideSection = {
   /** Term and explanation pairs. */
   list?: { title: string; detail: string }[];
   bullets?: string[];
+  table?: { caption: string; head: string[]; rows: string[][]; note?: string };
   figure?: { image: string; alt: string; link: string; linkLabel: string };
 };
 
 export type Guide = {
+  /** Service the guide leads to: breadcrumb, back link and plans button. */
+  service: Service;
+  whatsapp: string;
   kicker: string;
   title: string;
   accent: string;
@@ -33,6 +40,8 @@ export type Guide = {
 };
 
 const priceGuide: Guide = {
+  service: web,
+  whatsapp: contact.whatsappWeb,
   kicker: "Guía de precios",
   title: "¿Cuánto cuesta una página web",
   accent: "en Arequipa?",
@@ -82,6 +91,8 @@ const priceGuide: Guide = {
 const extraDishes = 20;
 
 const restaurantGuide: Guide = {
+  service: web,
+  whatsapp: contact.whatsappWeb,
   kicker: "Guía para restaurantes",
   title: "Página web para restaurantes",
   accent: "en Arequipa",
@@ -148,6 +159,82 @@ const restaurantGuide: Guide = {
   },
 };
 
-export const guides: Guide[] = [priceGuide, restaurantGuide];
+const assistantFit = [
+  "Si te repiten las mismas preguntas: precios, horarios, ubicación.",
+  "Si vendes con cotización y quieres guardar los datos de cada interesado.",
+  "Si atiendes con cita: agenda, cambia, cancela y recuerda.",
+  "Si vendes productos con recojo o delivery: arma y suma el pedido.",
+  "Si cotizas, atiendes con cita y vendes productos.",
+];
+
+const [informative, , , ordersAssistant] = assistants.plans;
+const [quarterly] = assistantMaintenance.plans;
+
+const chatbotGuide: Guide = {
+  service: assistants,
+  whatsapp: `${contact.whatsapp.split("?")[0]}?text=${encodeURIComponent("Hola Zebware, quiero un asistente de WhatsApp para mi negocio")}`,
+  kicker: "Guía de chatbots",
+  title: "¿Cuánto cuesta un chatbot de WhatsApp",
+  accent: "en Perú?",
+  label: "¿Cuánto cuesta un chatbot de WhatsApp en Perú?",
+  published: "2026-12-31",
+  publishedLabel: "31 de diciembre de 2026",
+  answer: `Un chatbot de WhatsApp tiene dos costos: instalarlo y mantenerlo funcionando. En Zebware la instalación va de ${formatPrice(informative.min)} a ${formatPrice(assistants.plans[4].min)}, pago único y sin mensualidad obligatoria. Aparte pagas WhatsApp, la IA y el servidor directo a cada proveedor: entre ${providerCosts.rows[0].total.replace(" – ", " y S/")} al mes para unas ${providerCosts.rows[0].volume} conversaciones, según nuestro estimado.`,
+  sections: [
+    {
+      heading: "Primero: ¿necesitas pagar uno?",
+      list: [
+        { title: "Respuestas automáticas de WhatsApp Business", detail: "La aplicación ya trae mensaje de bienvenida, mensaje de ausencia y respuestas rápidas. Si recibes pocos mensajes, empieza por ahí." },
+        { title: "Bot de menú: “responde 1, 2 o 3”", detail: "El cliente elige opciones fijas. Sirve para ordenar consultas simples, pero no entiende preguntas escritas libremente." },
+        { title: "Asistente con IA", detail: "Entiende preguntas escritas de distintas formas y responde con los datos de tu negocio. Según el que elijas, también cotiza, agenda citas o toma pedidos. Es el que instala Zebware." },
+      ],
+    },
+    {
+      heading: "Cuánto cuesta instalarlo",
+      plans: assistants.plans.map((plan, index) => ({ name: plan.name, price: formatPlanPrice(plan), time: plan.features[plan.features.length - 1], fit: assistantFit[index] })),
+    },
+    {
+      heading: "Cuánto se paga cada mes",
+      text: "Meta cobra por los mensajes que envía el asistente y, desde el 1 de octubre de 2026, también por los que responden a un cliente. A eso se suman la IA y el servidor. Pagas directo a cada proveedor, con tu tarjeta; Zebware no recibe ese dinero.",
+      table: { caption: "Gasto mensual estimado en WhatsApp, IA y servidor", head: ["Conversaciones al mes", "Gasto mensual estimado"], rows: providerCosts.rows.map((row) => [`${row.volume} (${row.daily})`, row.total]), note: providerCosts.note },
+    },
+    {
+      heading: "Dos ejemplos del primer mes",
+      list: [
+        { title: "Un gimnasio al que le preguntan siempre lo mismo", detail: `Informativo: ${formatPrice(informative.min)} una sola vez. Con 300 conversaciones, suma ${providerCosts.rows[0].total} al mes en proveedores.` },
+        { title: "Una dulcería que recibe pedidos con delivery", detail: `Pedidos: ${formatPrice(ordersAssistant.min)} una sola vez. Con 600 conversaciones, suma ${providerCosts.rows[1].total} al mes en proveedores.` },
+      ],
+    },
+    {
+      heading: "Mantenimiento: opcional",
+      text: `El asistente funciona sin contratarlo. Si quieres que revisemos y actualicemos sus respuestas dos veces al mes, el plan de 3 meses cuesta ${quarterly.basic.total} en Informativo, Comercial y Reservas, y ${quarterly.full.total} en Pedidos y Completo.`,
+    },
+    {
+      heading: "Cuánto cobran otros en Perú",
+      text: "El 30 y 31 de diciembre de 2026 revisamos en Google a proveedores que publican su precio. Uno cobra desde S/800 de instalación más S/550 a S/1,500 al mes. Otro ofrece chatbots a medida desde S/2,500, y desde S/7,000 con IA, más mensualidad. También hay plataformas que configuras tú: una va de gratis a S/729 al mes. Compara siempre el total del primer año, no solo la instalación.",
+    },
+    {
+      heading: "Qué preguntar antes de contratar",
+      bullets: [
+        "¿Es pago único o hay mensualidad obligatoria?",
+        "¿Quién paga a Meta, la IA y el servidor, y cuánto sería con mis conversaciones?",
+        "¿El número de WhatsApp y las cuentas quedan a mi nombre?",
+        "¿Qué pasa cuando el asistente no sabe responder?",
+        "¿Cuánto cuesta cambiar un precio o un horario después?",
+        "¿Qué garantía tiene si falla?",
+      ],
+    },
+  ],
+  cta: "Cuéntanos qué te preguntan tus clientes y te decimos si te conviene un asistente.",
+  meta: {
+    title: "¿Cuánto cuesta un chatbot de WhatsApp en Perú? | Zebware",
+    description: `Precio de un chatbot de WhatsApp con IA en Perú: desde ${formatPrice(informative.min)}, pago único. Cuánto se paga al mes a Meta y otros proveedores, con ejemplos y opciones gratis.`,
+    path: "/guias/cuanto-cuesta-chatbot-whatsapp-peru",
+    image: `${SITE_URL}/og/ia-y-automatizaciones.jpg`,
+    imageAlt: "IA y automatizaciones de Zebware",
+  },
+};
+
+export const guides: Guide[] = [priceGuide, restaurantGuide, chatbotGuide];
 
 export const findGuide = (path: string) => guides.find((guide) => guide.meta.path === path);
