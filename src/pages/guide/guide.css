@@ -21,3 +21,7 @@
 .gd-bullets li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:#03ea00}
 .gd-cta{margin-top:clamp(44px,7vh,68px);padding:28px;border:1px solid rgba(255,255,255,.12)}
 .gd-cta p{font-size:18px;font-weight:600;color:#f2f5f2}
+.gd-bullets a,.gd-figure a{color:#f2f5f2;text-decoration-color:#03ea00;text-underline-offset:4px}
+.gd-figure{margin:24px 0 0}
+.gd-figure img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12)}
+.gd-figure figcaption{margin-top:12px;font-size:14px}

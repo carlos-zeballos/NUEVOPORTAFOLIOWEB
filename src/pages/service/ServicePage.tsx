@@ -4,9 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
 import { WhatsAppIcon } from "../../components/ui/whatsapp-icon";
 import { usePageTransition } from "../../hooks/usePageTransition";
-import { GUIDE_PRICE_PATH, HOME_PATH, PROFILE_PATH, servicePath } from "../../lib/router";
+import { HOME_PATH, PROFILE_PATH, servicePath } from "../../lib/router";
 import { BrandLogo } from "../../components/ui/brand-logo";
 import { CaseDevice } from "../../components/ui/case-device";
+import { guides } from "../../content/guides";
 import { FaqSection } from "../../components/sections/FaqSection";
 import { ContactIcons } from "../../components/ContactIcons";
 import { HoneypotField } from "../../components/HoneypotField";
@@ -429,7 +430,11 @@ export function ServicePage({ service }: { service: Service }) {
             whatsapp={contact.whatsappWeb}
           >
             {service.slug === "paginas-web" && (
-              <p data-faq-reveal className="mt-7"><a className="text-[15px] text-white/75 underline decoration-primary underline-offset-4 transition-colors hover:text-primary" href={GUIDE_PRICE_PATH} onClick={(event) => { event.preventDefault(); if (!isTransitioning) navigateTo(GUIDE_PRICE_PATH); }}>Guía: ¿cuánto cuesta una página web en Arequipa?</a></p>
+              <ul data-faq-reveal className="mt-7 grid max-w-md gap-3" aria-label="Guías">
+                {guides.map(({ label, meta: { path } }) => (
+                  <li key={path}><a className="text-[15px] text-white/75 underline decoration-primary underline-offset-4 transition-colors hover:text-primary" href={path} onClick={(event) => { event.preventDefault(); if (!isTransitioning) navigateTo(path); }}>{label}</a></li>
+                ))}
+              </ul>
             )}
           </FaqSection>
         )}
