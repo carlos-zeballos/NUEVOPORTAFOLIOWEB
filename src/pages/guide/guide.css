@@ -17,16 +17,18 @@
 .gd-list dt{font-weight:700;color:#f2f5f2}
 .gd-list dd{margin:6px 0 0}
 .gd-bullets{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.gd p+.gd-bullets{margin-top:16px}
 .gd-bullets li{position:relative;padding-left:24px}
 .gd-bullets li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:#03ea00}
 .gd-cta{margin-top:clamp(44px,7vh,68px);padding:28px;border:1px solid rgba(255,255,255,.12)}
 .gd-cta p{font-size:18px;font-weight:600;color:#f2f5f2}
-.gd-bullets a,.gd-figure a{color:#f2f5f2;text-decoration-color:#03ea00;text-underline-offset:4px}
+.gd-bullets a,.gd-figure a{color:#f2f5f2;text-decoration:underline;text-decoration-color:#03ea00;text-underline-offset:4px}
 .gd-figure{margin:24px 0 0}
 .gd-figure img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.12)}
 .gd-figure figcaption{margin-top:12px;font-size:14px}
 .gd-table{width:100%;margin-top:22px;border-collapse:collapse;text-align:left}
 .gd-table th,.gd-table td{padding:14px 12px 14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-weight:400;vertical-align:top}
 .gd-table thead th{font-size:13.5px;font-weight:600;color:rgba(235,242,237,.6)}
-.gd-table td{font-weight:700;color:#03ea00}
+.gd-table td{color:#f2f5f2}
+.gd-table td:nth-child(2):last-child{font-weight:700;color:#03ea00}
 .gd .gd-note{margin-top:14px;font-size:13.5px;line-height:1.55;color:rgba(235,242,237,.6)}

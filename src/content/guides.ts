@@ -17,6 +17,7 @@ export type GuideSection = {
   /** Term and explanation pairs. */
   list?: { title: string; detail: string }[];
   bullets?: string[];
+  links?: { label: string; href: string }[];
   table?: { caption: string; head: string[]; rows: string[][]; note?: string };
   figure?: { image: string; alt: string; link: string; linkLabel: string };
 };
@@ -235,6 +236,98 @@ const chatbotGuide: Guide = {
   },
 };
 
-export const guides: Guide[] = [priceGuide, restaurantGuide, chatbotGuide];
+const googleHelp = "https://support.google.com/business/answer";
+
+const mapsGuide: Guide = {
+  service: web,
+  whatsapp: contact.whatsappWeb,
+  kicker: "Guía de Google Maps",
+  title: "Cómo poner mi negocio",
+  accent: "en Google Maps",
+  label: "Cómo poner mi negocio en Google Maps",
+  published: "2026-12-31",
+  publishedLabel: "31 de diciembre de 2026",
+  answer: "Entra a business.google.com/add con tu cuenta de Google, escribe los datos de tu negocio y verifícalo con el método que Google te ofrezca. Es gratis. La revisión puede tardar hasta 5 días hábiles, o más si te toca un código por correo postal. Si no tienes local, también puedes aparecer: ocultas tu dirección y marcas la zona que atiendes.",
+  sections: [
+    {
+      heading: "Antes de empezar: ¿tu negocio puede aparecer?",
+      list: [
+        { title: "Si recibes clientes en tu local", detail: "Sí. Pones tu dirección exacta. Google pide que el local tenga un letrero fijo con el nombre del negocio." },
+        { title: "Si vas a donde está el cliente", detail: "Sí. Es el caso de un gasfitero o un servicio a domicilio. Si no atiendes en tu dirección, ocúltala y marca los distritos o ciudades donde trabajas." },
+        { title: "Si solo vendes por internet", detail: "Google exige un local que reciba clientes o atenderlos donde ellos están. Si no cumples ninguna de las dos, te conviene aparecer con una web." },
+      ],
+    },
+    {
+      heading: "Los pasos",
+      list: [
+        { title: "1. Busca tu negocio en Google Maps", detail: "Puede que ya exista una ficha. Si la encuentras, elige “Reclamar esta empresa” y luego “Administrar ahora”, en vez de crear otra." },
+        { title: "2. Si no existe, créala", detail: "Entra a business.google.com/add y elige “Agrega tu empresa a Google”." },
+        { title: "3. Escribe el nombre real", detail: "El mismo de tu letrero y tus redes. No le agregues distrito, teléfono ni frases como “el mejor de Arequipa”: Google no lo permite." },
+        { title: "4. Elige la categoría principal", detail: "La que mejor describe lo que haces. “Cevichería” dice más que “Restaurante”." },
+        { title: "5. Agrega dirección o zona, teléfono y horario", detail: "Usa un teléfono que contestes: Google puede verificarte con una llamada o un SMS." },
+        { title: "6. Verifica el negocio", detail: "Google decide qué métodos te ofrece y no se pueden cambiar. A veces pide más de uno." },
+      ],
+    },
+    {
+      heading: "Si te pide un video",
+      text: "Se graba desde el celular, en tu Perfil de Negocio. Debe durar al menos 30 segundos, de corrido y sin editar. No muestres documentos de identidad, cuentas bancarias ni rostros de otras personas.",
+      table: {
+        caption: "Qué mostrar en el video de verificación",
+        head: ["Qué debes mostrar", "Con local", "Sin local"],
+        rows: [
+          ["Dónde estás", "La calle, el número o negocios vecinos", "La calle o un punto conocido de tu zona"],
+          ["Que el negocio existe", "La fachada o el letrero con tu nombre", "Tus herramientas, tarjetas o ropa con tu marca"],
+          ["Que lo manejas tú", "La caja, la cocina o el almacén", "Tú trabajando, o una factura o recibo a nombre del negocio"],
+        ],
+      },
+    },
+    {
+      heading: "Errores que te retrasan",
+      bullets: [
+        "Cambiar el nombre, la dirección o la categoría mientras esperas un código postal: el código deja de servir.",
+        "Pedir otro código postal: anula el anterior.",
+        "Compartir tu código de verificación. Google nunca te lo pide.",
+        "Usar una oficina virtual o una casilla postal donde no trabajas.",
+        "Poner un nombre distinto al de tu letrero.",
+      ],
+    },
+    {
+      heading: "Cómo salir más arriba",
+      text: "Google ordena los resultados por relevancia, distancia y popularidad. Nadie puede pagarle para subir en esos resultados, así que desconfía de quien te garantice el primer puesto. Los anuncios van aparte. Esto sí ayuda:",
+      bullets: [
+        "Completa todo: horario, feriados, servicios y formas de atención.",
+        "Sube fotos propias de tu local, tus productos y tu trabajo.",
+        "Pide reseñas a tus clientes con el enlace o el código QR de tu ficha. No ofrezcas descuentos ni regalos a cambio: está prohibido.",
+        "Responde las reseñas, también las malas, con amabilidad.",
+        "Consigue que otras webs enlacen a la tuya.",
+      ],
+    },
+    {
+      heading: "¿Te hace falta una página web?",
+      text: `Para aparecer en Google Maps, no. La ficha muestra dónde estás y a qué hora atiendes. Una web te sirve para explicar tus servicios, mostrar tus productos con precio y salir también en búsquedas donde no aparece el mapa. En Zebware, el plan Negocio cuesta ${formatPrice(business.min)} e incluye configurar tu Perfil de Google y mostrar tus reseñas en la web. La verificación la haces tú, porque Google se la pide al negocio.`,
+    },
+    {
+      heading: "Ayuda oficial de Google",
+      text: "Revisamos estas páginas el 31 de diciembre de 2026. Google puede cambiar los pasos.",
+      links: [
+        { label: "Agregar o reclamar tu negocio", href: `${googleHelp}/2911778?hl=es-419` },
+        { label: "Verificar tu negocio", href: `${googleHelp}/7107242?hl=es-419` },
+        { label: "Grabar el video de verificación", href: `${googleHelp}/14271705?hl=es-419` },
+        { label: "Reglas sobre nombre, dirección y zona de servicio", href: `${googleHelp}/3038177?hl=es-419` },
+        { label: "Mejorar tu puesto en los resultados locales", href: `${googleHelp}/7091?hl=es-419` },
+      ],
+    },
+  ],
+  cta: "¿Quieres una web que acompañe tu ficha de Google? Cuéntanos qué vendes.",
+  meta: {
+    title: "Cómo poner mi negocio en Google Maps gratis | Zebware",
+    description: "Pasos para poner tu negocio en Google Maps gratis, con o sin local: crear la ficha, verificarla por video y conseguir reseñas. Con enlaces a la ayuda oficial.",
+    path: "/guias/como-poner-mi-negocio-en-google-maps",
+    image: `${SITE_URL}/og/paginas-web.jpg`,
+    imageAlt: "Páginas web para tu negocio, de Zebware",
+  },
+};
+
+export const guides: Guide[] = [priceGuide, restaurantGuide, chatbotGuide, mapsGuide];
 
 export const findGuide = (path: string) => guides.find((guide) => guide.meta.path === path);

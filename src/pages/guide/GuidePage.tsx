@@ -88,6 +88,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               )}
               {section.list && <dl className="gd-list">{section.list.map((item) => <div key={item.title}><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}</dl>}
               {section.bullets && <ul className="gd-bullets">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+              {section.links && <ul className="gd-bullets">{section.links.map((item) => <li key={item.href}><a href={item.href} target="_blank" rel="noreferrer">{item.label}</a></li>)}</ul>}
               {section.table && (
                 <>
                   <table className="gd-table">
